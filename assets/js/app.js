@@ -388,6 +388,8 @@
 
   /* ---------- init ---------- */
   $("#heroMotor").src = window.MOTOR_IMAGE;
+  $("#halfLeft").src = window.MOTOR_IMAGE;
+  $("#halfRight").src = window.MOTOR_IMAGE;
   updateDiagnosisVisual(null);
   applyRole();
   renderSymptoms();

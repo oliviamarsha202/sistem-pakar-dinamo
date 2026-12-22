@@ -370,3 +370,56 @@ em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
   .part-overlay-copy{width:100%;padding:26px;justify-content:flex-end}
   .part-overlay-copy p{font-size:15.5px}
 }
+
+/* ---------- latar terang awal + bedah dinamo terbelah ---------- */
+:root{--bg:#f0efec;--surface:#fbfbfa;--ink:#101010;--muted:#6f6d67;--line:#dcdad2}
+body{background:var(--bg)}
+.brand{color:var(--ink)} .brand-mark::after{background:var(--bg)}
+.main-nav a{color:#33312d}
+.hero-title,.page-title{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.btn-dark{background:#101010;color:#fff}
+.btn-ghost{border-color:#c9c6bc;color:var(--ink)}
+.btn-ghost:hover{background:#101010;border-color:#101010;color:#fff}
+.role-card{background:var(--surface)} .role-card-dark{background:#141311;color:#f5f1ea}
+.certainty{background:#e7e5de} .certainty button{color:#55524b}
+.symptom-row.is-selected{background:#fff}
+.evidence-panel,.explain,.data-table{background:var(--surface)}
+.upload-zone,.empty-state{border-color:#c9c6bc}
+.example-box,.premise-box{border-color:var(--line)}
+.status-wait{color:#8a4b00;border-color:#e5c39a;background:#fdf1e2}
+.status-ok{color:#17663a;border-color:#a9d8bb;background:#e9f7ee}
+.diagnosis-visual figcaption{background:#141311;color:#f5f1ea}
+.kb-warning{background:#fdf1e2;color:#4a3a28}
+.contrib-bar{background:#e7e5de}
+
+.hero-motor{transition:width .8s cubic-bezier(.22,1,.36,1)}
+.hero-motor.is-open{width:min(880px,94vw)}
+.hero-motor>img{border-radius:24px}
+.hero-motor.is-open>img{opacity:0;transform:none;filter:none}
+.motor-half{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;
+  opacity:0;pointer-events:none;z-index:3;
+  transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.half-left{clip-path:inset(0 50% 0 0)}
+.half-right{clip-path:inset(0 0 0 50%)}
+.hero-motor.is-open .motor-half{opacity:1}
+.hero-motor.is-open .half-left{transform:translateX(-21%) rotate(-1.2deg)}
+.hero-motor.is-open .half-right{transform:translateX(21%) rotate(1.2deg)}
+.part-overlay{inset:2% 16%;z-index:4;border-radius:24px;
+  clip-path:inset(46% 46% 46% 46% round 24px);visibility:hidden;
+  transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s}
+.hero-motor.is-open .part-overlay{clip-path:inset(0 0 0 0 round 24px);visibility:visible;
+  transition:clip-path .9s cubic-bezier(.22,1,.36,1)}
+.part-overlay-copy{width:min(400px,92%);padding:32px}
+.part-overlay-copy h3{font-size:clamp(32px,3.8vw,50px)}
+.part-overlay-copy p{font-size:16px}
+.part-close{position:absolute;z-index:6;top:16px;right:16px;width:52px;height:52px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.85);background:rgba(10,10,9,.72);color:#fff;
+  font-size:30px;line-height:1;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.part-close:hover{background:var(--orange);transform:rotate(90deg)}
+@media (max-width:640px){
+  .hero-motor.is-open{width:96vw}
+  .hero-motor.is-open .half-left{transform:translateX(-13%)}
+  .hero-motor.is-open .half-right{transform:translateX(13%)}
+  .part-overlay{inset:1% 7%}
+  .part-overlay-copy{padding:22px}
+}
