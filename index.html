@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Pakar Dinamo — Diagnosis Motor Listrik 3 Fasa</title>
+<meta name="description" content="Sistem pakar diagnosis kerusakan motor listrik industri 3 fasa berbasis web menggunakan Forward Chaining dan Certainty Factor dengan bukti visual YOLO, penerapan di CV. Bhineka Karya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="topbar">
+  <a class="brand" href="#beranda" data-nav="beranda">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>Sistem Pakar Dinamo</span>
+  </a>
+  <nav class="main-nav" aria-label="Navigasi utama">
+    <a href="#diagnosis" data-nav="diagnosis">Diagnosis</a>
+    <a href="#riwayat" data-nav="riwayat">Riwayat</a>
+    <a href="#basis-pengetahuan" data-nav="basis-pengetahuan">Basis Pengetahuan</a>
+    <a href="#pengguna" data-nav="pengguna">Pengguna</a>
+  </nav>
+  <div class="topbar-actions">
+    <span class="role-pill" id="rolePill">Montir Junior</span>
+    <a class="btn btn-dark btn-small" href="#masuk" data-nav="masuk" id="loginBtn">Masuk</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ BERANDA ============ -->
+  <section class="page page-hero is-active" id="page-beranda">
+    <div class="hero-micro">
+      <p class="micro micro-left">SISTEM PAKAR DIAGNOSIS<br><span class="text-orange">MOTOR LISTRIK 3 FASA</span></p>
+      <p class="micro micro-right">CV. BHINEKA KARYA<br>FORWARD CHAINING × CERTAINTY FACTOR × YOLOV8</p>
+    </div>
+    <h1 class="hero-title" aria-label="Dinamo">DINAMO</h1>
+    <div class="hero-motor">
+      <img id="heroMotor" alt="Motor listrik industri 3 fasa dengan bagian kumparan terbuka">
+      <div class="detect-box" aria-hidden="true">
+        <span class="detect-label">V01 · TERBAKAR</span>
+      </div>
+      <p class="sim-note">contoh tampilan · simulasi</p>
+    </div>
+    <div class="hero-bottom">
+      <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Mulai Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
+      <dl class="spec-strip">
+        <div><dt><em>10</em></dt><dd>gejala G01–G10</dd></div>
+        <div><dt><em>5</em></dt><dd>aturan R1–R5</dd></div>
+        <div><dt><em>3</em></dt><dd>bukti visual V01–V03</dd></div>
+        <div><dt><em>94,1%</em></dt><dd>contoh CF K01</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ MASUK ============ -->
+  <section class="page" id="page-masuk">
+    <div class="page-head">
+      <p class="micro">F01 · AKSES SISTEM</p>
+      <h2 class="page-title">MASUK</h2>
+      <p class="page-lede">Pilih peran untuk masuk. Montir junior menjalankan diagnosis, admin (montir senior/pakar) mengelola basis pengetahuan dan pengguna.</p>
+    </div>
+    <div class="login-grid">
+      <button class="role-card" type="button" data-role="montir">
+        <span class="role-code">01</span>
+        <strong>Montir Junior</strong>
+        <span>Diagnosis baru, unggah foto, lihat hasil dan riwayat sendiri.</span>
+        <span class="role-cta">Masuk sebagai montir <i>→</i></span>
+      </button>
+      <button class="role-card role-card-dark" type="button" data-role="admin">
+        <span class="role-code">02</span>
+        <strong>Admin · Montir Senior</strong>
+        <span>Kelola gejala, kerusakan, aturan dan CF pakar, pengguna, serta seluruh riwayat.</span>
+        <span class="role-cta">Masuk sebagai admin <i>→</i></span>
+      </button>
+    </div>
+    <p class="honest-note">Tahap web ini memakai akses peran contoh di peramban. Autentikasi sesungguhnya mengikuti rancangan Laravel + MySQL pada proposal.</p>
+  </section>
+
+  <!-- ============ DIAGNOSIS BARU ============ -->
+  <section class="page" id="page-diagnosis">
+    <div class="page-head">
+      <p class="micro">F05–F06 · DIAGNOSIS BARU</p>
+      <h2 class="page-title">GEJALA</h2>
+      <p class="page-lede">Pilih gejala yang benar-benar kamu amati, tentukan tingkat keyakinannya, lalu tambahkan foto motor bila ada.</p>
+    </div>
+
+    <div class="diagnosis-layout">
+      <div class="symptom-panel">
+        <div class="panel-head">
+          <h3><span class="panel-num">01</span> Gejala yang diamati</h3>
+          <span class="count-pill" id="selectedCount">0 gejala dipilih</span>
+        </div>
+        <div id="symptomGroups"></div>
+      </div>
+
+      <aside class="evidence-panel">
+        <div class="panel-head">
+          <h3><span class="panel-num">02</span> Bukti visual</h3>
+          <span class="status-pill status-wait">YOLO belum aktif</span>
+        </div>
+        <label class="upload-zone" id="uploadZone">
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <span class="upload-icon" aria-hidden="true">＋</span>
+          <strong>Unggah foto kondisi motor</strong>
+          <span>Deteksi V01 bekas terbakar, V02 korosi, V03 kebocoran pelumas. Bukti dipakai bila <i>confidence</i> ≥ 0,50.</span>
+        </label>
+        <figure class="photo-preview" id="photoPreview" hidden>
+          <img id="photoImg" alt="Foto motor yang diunggah">
+          <figcaption>Foto tersimpan untuk konsultasi ini. Model YOLO belum aktif, jadi belum ada kotak deteksi pada foto asli.</figcaption>
+        </figure>
+        <div class="example-box">
+          <p class="micro">CONTOH BUKTI VISUAL · SIMULASI</p>
+          <label class="switch-row">
+            <span><strong>V01 · Bekas terbakar kumparan</strong><small>Contoh <i>confidence</i> 0,85 untuk mencoba alur diagnosis</small></span>
+            <input type="checkbox" id="exampleV01">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="premise-box" id="premiseBox">
+          <p class="micro">PREMIS WAJIB</p>
+          <p id="premiseText">Belum ada aturan yang premis wajibnya lengkap.</p>
+        </div>
+        <button class="btn btn-orange btn-block" id="processBtn" type="button">Proses Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-ghost btn-block" id="exampleBtn" type="button">Coba contoh K01 dari proposal</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ HASIL ============ -->
+  <section class="page" id="page-hasil">
+    <div class="page-head">
+      <p class="micro">F07 · HASIL DIAGNOSIS</p>
+      <h2 class="page-title" id="resultCode">HASIL</h2>
+      <p class="page-lede" id="resultLede">Hasil Forward Chaining dan Certainty Factor dari gejala serta bukti visual yang kamu masukkan.</p>
+    </div>
+    <div id="resultBody"></div>
+  </section>
+
+  <!-- ============ RIWAYAT ============ -->
+  <section class="page" id="page-riwayat">
+    <div class="page-head">
+      <p class="micro">F08 · RIWAYAT DIAGNOSIS</p>
+      <h2 class="page-title">RIWAYAT</h2>
+      <p class="page-lede" id="historyLede">Konsultasi yang tersimpan di peramban ini.</p>
+    </div>
+    <div id="historyBody"></div>
+  </section>
+
+  <!-- ============ BASIS PENGETAHUAN ============ -->
+  <section class="page" id="page-basis-pengetahuan">
+    <div class="page-head">
+      <p class="micro">F02–F04 · ADMIN</p>
+      <h2 class="page-title page-title-long">BASIS PENGETAHUAN</h2>
+      <p class="page-lede">Gejala, bukti visual, kerusakan, dan aturan R1–R5. Nilai CF pakar masih rancangan awal proposal dan menunggu validasi pakar CV. Bhineka Karya.</p>
+    </div>
+    <div class="kb-warning"><strong>Belum divalidasi pakar.</strong> Angka CF di halaman ini adalah rancangan awal dari proposal, bukan hasil validasi atau hasil penelitian.</div>
+    <div id="kbBody"></div>
+  </section>
+
+  <!-- ============ PENGGUNA ============ -->
+  <section class="page" id="page-pengguna">
+    <div class="page-head">
+      <p class="micro">F09 · ADMIN</p>
+      <h2 class="page-title">PENGGUNA</h2>
+      <p class="page-lede">Pengguna sistem hanya montir junior dan admin (montir senior/pakar). Keputusan perbaikan akhir tetap pada montir senior.</p>
+    </div>
+    <div class="user-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Kode</th><th>Nama</th><th>Peran</th><th>Akses</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">USR-01</td><td>Admin Bengkel</td><td>Admin · Montir Senior</td><td>Basis pengetahuan, pengguna, semua riwayat</td><td><span class="status-pill status-ok">Aktif</span></td></tr>
+          <tr><td class="mono">USR-02</td><td>Montir Junior</td><td>Montir Junior</td><td>Diagnosis, foto, riwayat sendiri</td><td><span class="status-pill status-ok">Aktif</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="honest-note">Daftar pengguna contoh untuk tahap antarmuka. Pengelolaan pengguna sesungguhnya mengikuti rancangan tabel <i>users</i> Laravel + MySQL pada proposal.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Sistem Pakar Diagnosis Kerusakan Motor Listrik Industri 3 Fasa · CV. Bhineka Karya</p>
+  <p class="micro">FORWARD CHAINING × CERTAINTY FACTOR × YOLOV8</p>
+</footer>
+
+<script src="assets/js/motor-image.js"></script>
+<script src="assets/js/knowledge-base.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

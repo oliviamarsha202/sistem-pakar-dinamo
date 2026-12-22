@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+/vendor/
+node_modules/
+*.log
+yolo-service/models/*.pt
+!yolo-service/models/.gitkeep
+__pycache__/
+.DS_Store
