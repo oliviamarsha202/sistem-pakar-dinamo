@@ -137,7 +137,7 @@
         CERTAINTY.forEach(function (c) {
           var active = on && Math.abs(state.selected[code] - c.value) < 0.001;
           html += '<button type="button" data-code="' + code + '" data-value="' + c.value + '"' +
-            (active ? ' class="is-on"' : "") + ">" + c.label + " · " + fmt(c.value) + "</button>";
+            (active ? ' class="is-on"' : "") + ">" + c.label + "</button>";
         });
         html += "</span></div>";
       });
