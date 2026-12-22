@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const container = document.getElementById("motor3d");
 if (container) init();
@@ -15,8 +16,10 @@ function init() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.35;
   container.appendChild(renderer.domElement);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -29,8 +32,8 @@ function init() {
   controls.autoRotateSpeed = 0.9;
   controls.target.set(0.2, 0.15, 0);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 2.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb8ab98, 1.7));
+  const key = new THREE.DirectionalLight(0xffffff, 3.2);
   key.position.set(5, 8, 6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -52,14 +55,14 @@ function init() {
   scene.add(ground);
 
   const MAT = {
-    graphite: new THREE.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.46, metalness: 0.72 }),
-    graphiteDark: new THREE.MeshStandardMaterial({ color: 0x1d2026, roughness: 0.52, metalness: 0.68 }),
+    graphite: new THREE.MeshStandardMaterial({ color: 0x565e6a, roughness: 0.38, metalness: 0.62, envMapIntensity: 1.15 }),
+    graphiteDark: new THREE.MeshStandardMaterial({ color: 0x39404b, roughness: 0.44, metalness: 0.6, envMapIntensity: 1.05 }),
     steel: new THREE.MeshStandardMaterial({ color: 0xc9ced6, roughness: 0.24, metalness: 0.95 }),
     steelDark: new THREE.MeshStandardMaterial({ color: 0x7d8593, roughness: 0.34, metalness: 0.92 }),
     copper: new THREE.MeshStandardMaterial({ color: 0xb4652a, roughness: 0.34, metalness: 0.9, emissive: 0x2a0e00 }),
     copperBright: new THREE.MeshStandardMaterial({ color: 0xd98243, roughness: 0.28, metalness: 0.92 }),
     orange: new THREE.MeshStandardMaterial({ color: 0xff6a00, roughness: 0.38, metalness: 0.35, emissive: 0x3a1500 }),
-    rust: new THREE.MeshStandardMaterial({ color: 0x8a4a26, roughness: 0.92, metalness: 0.25 }),
+    rust: new THREE.MeshStandardMaterial({ color: 0x6e4526, roughness: 0.95, metalness: 0.15 }),
     lamination: new THREE.MeshStandardMaterial({ color: 0x9aa1ab, roughness: 0.42, metalness: 0.88 })
   };
 
@@ -100,11 +103,11 @@ function init() {
     body.add(fin);
   }
   // bercak korosi V02
-  for (let i = 0; i < 26; i++) {
-    const a = 0.5 + Math.random() * 1.5;
-    const patch = mesh(new THREE.SphereGeometry(0.05 + Math.random() * 0.1, 10, 8), MAT.rust,
+  for (let i = 0; i < 14; i++) {
+    const a = 0.9 + Math.random() * 1.1;
+    const patch = mesh(new THREE.SphereGeometry(0.035 + Math.random() * 0.055, 10, 8), MAT.rust,
       -1.5 + Math.random() * 2.3, Math.sin(a) * 1.62, Math.cos(a) * 1.62);
-    patch.scale.set(1.6, 0.45, 1);
+    patch.scale.set(1.9, 0.28, 1.1);
     body.add(patch);
   }
   // cincin oranye pemisah
@@ -231,12 +234,19 @@ function init() {
     const innerVisible = xray || v > 0.12;
     winding.visible = innerVisible;
     rotor.visible = innerVisible;
-    body.traverse((o) => {
-      if (o.isMesh && o.material === MAT.graphite) {
-        o.material.transparent = xray;
-        o.material.opacity = xray ? 0.28 : 1;
-      }
-    });
+    for (const shell of [body, fan, shield]) {
+      shell.traverse((o) => {
+        if (!o.isMesh) return;
+        if (!o.userData.solidMat) {
+          o.userData.solidMat = o.material;
+          o.userData.xrayMat = o.material.clone();
+          o.userData.xrayMat.transparent = true;
+          o.userData.xrayMat.opacity = 0.13;
+          o.userData.xrayMat.depthWrite = false;
+        }
+        o.material = xray ? o.userData.xrayMat : o.userData.solidMat;
+      });
+    }
   }
   applyExplode(0);
 
@@ -251,6 +261,7 @@ function init() {
   const xrayBtn = document.getElementById("xrayToggle");
   xrayBtn.addEventListener("click", () => {
     xray = !xray;
+    if (xray && explodeTarget < 0.38) { explodeTarget = 0.38; range.value = "38"; }
     xrayBtn.setAttribute("aria-pressed", String(xray));
     xrayBtn.classList.toggle("is-on", xray);
     applyExplode(explode);
