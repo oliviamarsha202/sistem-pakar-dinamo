@@ -19,7 +19,7 @@ Guardrail yang tidak boleh dilanggar:
 - Tidak ada akses pelanggan, pembayaran, inventaris, atau work order.
 - Rahasia (.env, password, token) tidak pernah masuk repo.
 - Tema UI: Industrial Minimalism (keputusan Olivia 22 Des 2026) —
-  latar putih/abu terang, tipografi hitam berani Archivo Expanded,
+  latar hitam premium, tipografi utama oranye berani Archivo Expanded,
   UI Inter Tight, angka Instrument Serif Italic, label JetBrains Mono,
   aksen oranye industri, dinamo besar di tengah halaman utama,
   layout teknis minimalis, hindari estetika dashboard SaaS generik.

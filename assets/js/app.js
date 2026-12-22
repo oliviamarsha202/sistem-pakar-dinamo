@@ -51,6 +51,79 @@
     });
   });
 
+
+  /* ---------- bagian motor interaktif ---------- */
+  var PARTS = {
+    winding: {
+      code: "V01 · K01 · ATURAN R1", title: "Kumparan Stator",
+      desc: "Bekas terbakar pada kumparan adalah bukti visual V01. Bila disertai bau gosong (G01) dan badan motor panas berlebih (G05), aturan R1 aktif menuju K01 belitan stator terbakar atau hubung singkat.",
+      meta: [["Bukti visual", "V01 bekas terbakar"], ["Gejala terkait", "G01 bau gosong · G05 panas berlebih"], ["Kerusakan", "K01 belitan stator terbakar"]],
+      symptoms: { G01: 0.8, G05: 0.6 }
+    },
+    bearing: {
+      code: "V03 · K02 · ATURAN R2", title: "Bearing & Poros",
+      desc: "Kebocoran pelumas pada bearing adalah bukti visual V03. Getaran tidak normal (G02) dan bunyi kasar pada bearing (G03) mengaktifkan aturan R2 menuju K02 bearing aus atau rusak.",
+      meta: [["Bukti visual", "V03 kebocoran pelumas"], ["Gejala terkait", "G02 bergetar · G03 bunyi kasar"], ["Kerusakan", "K02 bearing aus atau rusak"]],
+      symptoms: { G02: 0.6, G03: 0.6 }
+    },
+    corrosion: {
+      code: "V02 · K05 · ATURAN R5", title: "Badan Motor",
+      desc: "Korosi pada badan motor adalah bukti visual V02 dan premis wajib aturan R5 menuju K05. Tanpa bukti V02, R5 berstatus belum dapat dievaluasi, bukan berarti tidak korosi.",
+      meta: [["Bukti visual", "V02 korosi badan motor"], ["Premis wajib", "V02"], ["Kerusakan", "K05 korosi badan/komponen"]],
+      symptoms: {}
+    },
+    terminal: {
+      code: "K03 · ATURAN R3", title: "Kotak Terminal",
+      desc: "Terminal dan suplai tiga fasa berkaitan dengan arus antar fasa tidak seimbang (G04) dan motor berdengung tidak berputar (G06), premis wajib aturan R3 menuju K03 hilang fasa atau ketidakseimbangan fasa.",
+      meta: [["Gejala terkait", "G04 arus tidak seimbang · G06 berdengung"], ["Premis wajib", "G04 + G06"], ["Kerusakan", "K03 hilang fasa"]],
+      symptoms: { G04: 0.6, G06: 0.6 }
+    }
+  };
+  var SYMPTOM_PART = { G01: "winding", G05: "winding", G09: "winding", G10: "winding",
+    G02: "bearing", G03: "bearing", G08: "bearing",
+    G04: "terminal", G06: "terminal", G07: "terminal" };
+  var FAULT_PART = { K01: "winding", K02: "bearing", K03: "terminal", K04: "winding", K05: "corrosion" };
+
+  function openPart(key) {
+    var part = PARTS[key];
+    if (!part) return;
+    $("#partImg").src = window.PART_IMAGES[key];
+    $("#partImg").alt = "Gambar dekat " + part.title.toLowerCase() + " motor listrik 3 fasa";
+    $("#partCode").textContent = part.code;
+    $("#partTitle").textContent = part.title;
+    $("#partDesc").textContent = part.desc;
+    $("#partMeta").innerHTML = part.meta.map(function (m) {
+      return "<li><span>" + esc(m[0]) + "</span><span>" + esc(m[1]) + "</span></li>";
+    }).join("");
+    var detail = $("#partDetail");
+    detail.hidden = false;
+    Object.keys(part.symptoms).forEach(function (c) {
+      if (!(c in state.selected)) state.selected[c] = part.symptoms[c];
+    });
+    renderSymptoms();
+    updatePremise();
+    updateDiagnosisVisual(key);
+    detail.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $$(".hotspot").forEach(function (btn) {
+    btn.addEventListener("click", function () { openPart(btn.getAttribute("data-part")); });
+  });
+  $("#partClose").addEventListener("click", function () { $("#partDetail").hidden = true; });
+
+  function updateDiagnosisVisual(partKey) {
+    var img = $("#diagnosisVisual");
+    var cap = $("#diagnosisVisualCaption");
+    if (!img) return;
+    if (partKey && PARTS[partKey]) {
+      img.src = window.PART_IMAGES[partKey];
+      cap.innerHTML = "<strong>" + esc(PARTS[partKey].title) + "</strong> · " + esc(PARTS[partKey].code) +
+        " — visual bagian yang berkaitan dengan gejala terpilih (ilustrasi).";
+    } else {
+      img.src = window.MOTOR_IMAGE;
+      cap.textContent = "Pilih gejala, visual bagian yang berkaitan akan tampil di sini.";
+    }
+  }
+
   /* ---------- gejala ---------- */
   function renderSymptoms() {
     var html = "";
@@ -80,6 +153,7 @@
         else state.selected[code] = value;
         renderSymptoms();
         updatePremise();
+        updateDiagnosisVisual(state.exampleV01 ? "winding" : SYMPTOM_PART[code]);
       });
     });
     var n = Object.keys(state.selected).length;
@@ -124,11 +198,13 @@
   $("#exampleV01").addEventListener("change", function (e) {
     state.exampleV01 = e.target.checked;
     updatePremise();
+    updateDiagnosisVisual(state.exampleV01 ? "winding" : null);
   });
   $("#exampleBtn").addEventListener("click", function () {
     state.selected = { G01: 0.8, G05: 0.6 };
     state.exampleV01 = true;
     $("#exampleV01").checked = true;
+    updateDiagnosisVisual("winding");
     renderSymptoms();
     updatePremise();
     process();
@@ -182,9 +258,9 @@
       "<p>" + esc(fault.recommendation) + "</p>" +
       '<div class="cf-ticks" aria-hidden="true">' + ticks(top.cf) + "</div>" +
       '<p class="micro">AMBANG TAMPIL 50% · KEPUTUSAN AKHIR MONTIR SENIOR</p></div>' +
-      '<div class="result-motor"><img src="' + window.MOTOR_IMAGE + '" alt="Motor listrik 3 fasa dengan kumparan terbuka">' +
+      '<div class="result-motor"><img src="' + window.PART_IMAGES[FAULT_PART[top.fault]] + '" alt="Gambar dekat bagian motor yang rusak: ' + esc(fault.name) + '">' +
       (input.V01 ? '<div class="detect-box"><span class="detect-label">V01 · TERBAKAR ' + Math.round(input.V01 * 100) + "%</span></div>" : "") +
-      '<p class="sim-note">ilustrasi · contoh tampilan</p></div></div>';
+      '<p class="sim-note">gambar dekat bagian rusak · ilustrasi</p></div></div>';
 
     html += '<div class="candidate-list">';
     result.shown.forEach(function (r) {
@@ -305,6 +381,7 @@
 
   /* ---------- init ---------- */
   $("#heroMotor").src = window.MOTOR_IMAGE;
+  updateDiagnosisVisual(null);
   applyRole();
   renderSymptoms();
   updatePremise();

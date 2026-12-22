@@ -54,7 +54,7 @@ dengan persetujuan pembimbing.
 
 ## Identitas visual
 
-Industrial Minimalism: latar putih/abu terang, tipografi hitam berani
+Industrial Minimalism: latar hitam premium, tipografi utama oranye berani
 Archivo Expanded, UI Inter Tight, angka Instrument Serif Italic, label
 JetBrains Mono, aksen oranye industri, dinamo besar di tengah halaman
 utama, layout teknis minimalis. Bukan dashboard SaaS generik.
