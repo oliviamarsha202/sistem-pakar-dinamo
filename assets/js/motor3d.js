@@ -9,7 +9,15 @@ if (container) init();
 function init() {
   const scene = new THREE.Scene(); // transparan, tanpa background
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  function fitDistance(explodeValue = 0) {
+    const aspect = (container.clientWidth || 880) / (container.clientHeight || 560);
+    if (aspect < 1.15) return 11.8 + explodeValue * 3.2;
+    if (aspect < 1.4) return 11.0 + explodeValue * 1.8;
+    return 10.4 + explodeValue * 0.9;
+  }
   camera.position.set(6.4, 3.1, 8.2);
+  camera.position.sub(new THREE.Vector3(0.2, 0.15, 0))
+    .setLength(fitDistance(0)).add(new THREE.Vector3(0.2, 0.15, 0));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -26,9 +34,10 @@ function init() {
   controls.dampingFactor = 0.06;
   controls.enablePan = false;
   controls.minDistance = 5;
-  controls.maxDistance = 15;
+  controls.maxDistance = 18;
+  renderer.domElement.style.touchAction = "pan-y";
   controls.maxPolarAngle = Math.PI * 0.62;
-  controls.autoRotate = true;
+  controls.autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   controls.autoRotateSpeed = 0.9;
   controls.target.set(0.2, 0.15, 0);
 
@@ -317,9 +326,15 @@ function init() {
   }
   applyExplode(0);
 
-  range.addEventListener("input", () => { explodeTarget = range.value / 100; });
+  let selectedKey = null;
+  range.addEventListener("input", () => {
+    explodeTarget = range.value / 100;
+    if (!selectedKey) flyTo([0.2, 0.15, 0], fitDistance(explodeTarget));
+  });
 
   const spinBtn = document.getElementById("spinToggle");
+  spinBtn.setAttribute("aria-pressed", String(controls.autoRotate));
+  spinBtn.classList.toggle("is-off", !controls.autoRotate);
   spinBtn.addEventListener("click", () => {
     controls.autoRotate = !controls.autoRotate;
     spinBtn.setAttribute("aria-pressed", String(controls.autoRotate));
@@ -366,6 +381,7 @@ function init() {
   }
   function selectPart(key) {
     if (!FOCUS[key]) return;
+    selectedKey = key;
     explodeTarget = Math.max(explodeTarget, 0.72);
     range.value = String(Math.round(explodeTarget * 100));
     controls.autoRotate = false;
@@ -379,10 +395,11 @@ function init() {
   }
   window.selectMotorPart = selectPart;
   window.resetMotor3d = function () {
+    selectedKey = null;
     explodeTarget = 0;
     range.value = "0";
     highlight(null);
-    flyTo([0.2, 0.15, 0], 10.4);
+    flyTo([0.2, 0.15, 0], fitDistance(0));
     document.querySelectorAll("[data-part-chip]").forEach((b) => b.classList.remove("is-active"));
   };
   document.querySelectorAll("[data-part-chip]").forEach((b) =>
