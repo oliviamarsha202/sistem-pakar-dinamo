@@ -1,0 +1,363 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const container = document.getElementById("motor3d");
+if (container) init();
+
+function init() {
+  const scene = new THREE.Scene(); // transparan, tanpa background
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(6.4, 3.1, 8.2);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.enablePan = false;
+  controls.minDistance = 5;
+  controls.maxDistance = 15;
+  controls.maxPolarAngle = Math.PI * 0.62;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.9;
+  controls.target.set(0.2, 0.15, 0);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.15));
+  const key = new THREE.DirectionalLight(0xffffff, 2.6);
+  key.position.set(5, 8, 6);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff8a3a, 1.5);
+  rim.position.set(-7, 3, -6);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7);
+  fill.position.set(-5, 2, 7);
+  scene.add(fill);
+
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(5.4, 48),
+    new THREE.ShadowMaterial({ opacity: 0.18 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -2.02;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const MAT = {
+    graphite: new THREE.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.46, metalness: 0.72 }),
+    graphiteDark: new THREE.MeshStandardMaterial({ color: 0x1d2026, roughness: 0.52, metalness: 0.68 }),
+    steel: new THREE.MeshStandardMaterial({ color: 0xc9ced6, roughness: 0.24, metalness: 0.95 }),
+    steelDark: new THREE.MeshStandardMaterial({ color: 0x7d8593, roughness: 0.34, metalness: 0.92 }),
+    copper: new THREE.MeshStandardMaterial({ color: 0xb4652a, roughness: 0.34, metalness: 0.9, emissive: 0x2a0e00 }),
+    copperBright: new THREE.MeshStandardMaterial({ color: 0xd98243, roughness: 0.28, metalness: 0.92 }),
+    orange: new THREE.MeshStandardMaterial({ color: 0xff6a00, roughness: 0.38, metalness: 0.35, emissive: 0x3a1500 }),
+    rust: new THREE.MeshStandardMaterial({ color: 0x8a4a26, roughness: 0.92, metalness: 0.25 }),
+    lamination: new THREE.MeshStandardMaterial({ color: 0x9aa1ab, roughness: 0.42, metalness: 0.88 })
+  };
+
+  const motor = new THREE.Group();
+  motor.rotation.y = -0.42;
+  scene.add(motor);
+
+  const parts = {}; // key -> {group, dir:Vector3, dist, base:Vector3}
+  function registerPart(key, group, dir, dist) {
+    group.userData.partKey = key;
+    group.traverse((o) => { o.userData.partKey = key; });
+    parts[key] = { group, dir: new THREE.Vector3(...dir), dist, base: group.position.clone() };
+    motor.add(group);
+    return group;
+  }
+  function mesh(geo, mat, x = 0, y = 0, z = 0) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
+  const cylX = (r, len, seg = 56) => {
+    const g = new THREE.CylinderGeometry(r, r, len, seg);
+    g.rotateZ(Math.PI / 2);
+    return g;
+  };
+
+  /* ---- Badan motor (stator housing) + sirip pendingin ---- */
+  const body = new THREE.Group();
+  body.add(mesh(cylX(1.42, 3.1), MAT.graphite, -0.35, 0, 0));
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2;
+    if (Math.sin(a) < -0.86) continue;
+    const fin = mesh(new THREE.BoxGeometry(2.85, 0.34, 0.07), MAT.graphiteDark,
+      -0.35, Math.sin(a) * 1.5, Math.cos(a) * 1.5);
+    fin.rotation.x = -a;
+    body.add(fin);
+  }
+  // bercak korosi V02
+  for (let i = 0; i < 26; i++) {
+    const a = 0.5 + Math.random() * 1.5;
+    const patch = mesh(new THREE.SphereGeometry(0.05 + Math.random() * 0.1, 10, 8), MAT.rust,
+      -1.5 + Math.random() * 2.3, Math.sin(a) * 1.62, Math.cos(a) * 1.62);
+    patch.scale.set(1.6, 0.45, 1);
+    body.add(patch);
+  }
+  // cincin oranye pemisah
+  const ring = mesh(new THREE.TorusGeometry(1.44, 0.035, 14, 72), MAT.orange, 1.22, 0, 0);
+  ring.rotation.y = Math.PI / 2;
+  body.add(ring);
+  registerPart("corrosion", body, [0, 0, 0], 0);
+
+  /* ---- Tutup kipas belakang ---- */
+  const fan = new THREE.Group();
+  fan.add(mesh(cylX(1.5, 0.62), MAT.graphiteDark, -2.2, 0, 0));
+  const fanFace = mesh(cylX(1.28, 0.08), MAT.graphite, -2.54, 0, 0);
+  fan.add(fanFace);
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 2;
+    const slot = mesh(new THREE.BoxGeometry(0.05, 0.16, 0.62), MAT.graphiteDark,
+      -2.6, Math.sin(a) * 0.92, Math.cos(a) * 0.92);
+    slot.rotation.x = -a;
+    fan.add(slot);
+  }
+  registerPart("fan", fan, [-1, 0, 0], 1.5);
+
+  /* ---- Kumparan stator tembaga (terlihat saat dibongkar / X-Ray) ---- */
+  const winding = new THREE.Group();
+  const core = mesh(cylX(1.08, 2.5), MAT.lamination, -0.3, 0, 0);
+  winding.add(core);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const coil = mesh(new THREE.TorusGeometry(0.34, 0.13, 12, 24),
+      i % 3 === 0 ? MAT.copperBright : MAT.copper,
+      1.02, Math.sin(a) * 0.78, Math.cos(a) * 0.78);
+    coil.rotation.y = Math.PI / 2;
+    winding.add(coil);
+    const bar = mesh(cylX(0.1, 2.5, 12), MAT.copper, -0.3, Math.sin(a) * 0.94, Math.cos(a) * 0.94);
+    winding.add(bar);
+  }
+  winding.visible = false;
+  registerPart("winding", winding, [1, 0, 0], 0.9);
+
+  /* ---- Rotor + poros ---- */
+  const rotor = new THREE.Group();
+  rotor.add(mesh(cylX(0.62, 2.6), MAT.steelDark, -0.25, 0, 0));
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    rotor.add(mesh(cylX(0.045, 2.6, 8), MAT.copperBright, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
+  }
+  rotor.visible = false;
+  registerPart("rotor", rotor, [1, 0, 0], 1.7);
+
+  /* ---- Tutup depan (endshield) ---- */
+  const shield = new THREE.Group();
+  shield.add(mesh(cylX(1.46, 0.55), MAT.graphite, 1.48, 0, 0));
+  shield.add(mesh(cylX(0.86, 0.34), MAT.graphiteDark, 1.88, 0, 0));
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + 0.26;
+    shield.add(mesh(cylX(0.09, 0.16, 6), MAT.steelDark, 1.8, Math.sin(a) * 1.24, Math.cos(a) * 1.24));
+  }
+  registerPart("shield", shield, [1, 0, 0], 1.15);
+
+  /* ---- Bearing ---- */
+  const bearing = new THREE.Group();
+  const outer = mesh(new THREE.TorusGeometry(0.52, 0.16, 18, 48), MAT.steelDark, 2.12, 0, 0);
+  outer.rotation.y = Math.PI / 2;
+  bearing.add(outer);
+  const inner = mesh(new THREE.TorusGeometry(0.3, 0.1, 16, 40), MAT.steel, 2.12, 0, 0);
+  inner.rotation.y = Math.PI / 2;
+  bearing.add(inner);
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    bearing.add(mesh(new THREE.SphereGeometry(0.105, 18, 14), MAT.steel,
+      2.12, Math.sin(a) * 0.42, Math.cos(a) * 0.42));
+  }
+  // lelehan pelumas V03
+  const grease = mesh(new THREE.SphereGeometry(0.16, 14, 10),
+    new THREE.MeshStandardMaterial({ color: 0x241a10, roughness: 0.25, metalness: 0.1 }),
+    2.14, -0.52, 0.18);
+  grease.scale.set(0.7, 1.5, 0.9);
+  bearing.add(grease);
+  registerPart("bearing", bearing, [1, 0, 0], 2.1);
+
+  /* ---- Poros keluaran ---- */
+  const shaft = new THREE.Group();
+  shaft.add(mesh(cylX(0.24, 1.7), MAT.steel, 2.75, 0, 0));
+  shaft.add(mesh(cylX(0.3, 0.4), MAT.steelDark, 2.05, 0, 0));
+  const keyway = mesh(new THREE.BoxGeometry(0.7, 0.09, 0.12), MAT.steelDark, 3.05, 0.26, 0);
+  shaft.add(keyway);
+  registerPart("shaft", shaft, [1, 0, 0], 2.9);
+
+  /* ---- Kotak terminal ---- */
+  const terminal = new THREE.Group();
+  terminal.add(mesh(new RoundedBoxGeometry(1.7, 0.78, 1.25, 4, 0.09), MAT.graphite, 0.15, 1.86, 0));
+  terminal.add(mesh(new RoundedBoxGeometry(1.84, 0.16, 1.38, 4, 0.06), MAT.graphiteDark, 0.15, 2.3, 0));
+  terminal.add(mesh(new THREE.BoxGeometry(0.9, 0.4, 0.9), MAT.graphiteDark, 0.15, 1.38, 0));
+  const gland = mesh(cylX(0.17, 0.42, 20), MAT.graphiteDark, 1.18, 1.86, 0);
+  terminal.add(gland);
+  for (const dx of [-0.72, 0.72]) for (const dz of [-0.52, 0.52]) {
+    terminal.add(mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 6), MAT.steelDark, 0.15 + dx, 2.4, dz));
+  }
+  // terminal tembaga 3 fasa (terlihat saat dibongkar)
+  for (let i = 0; i < 3; i++) {
+    terminal.add(mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 16), MAT.copperBright, -0.35 + i * 0.5, 2.32, 0));
+  }
+  registerPart("terminal", terminal, [0, 1, 0], 1.35);
+
+  /* ---- Kaki dudukan ---- */
+  const feet = new THREE.Group();
+  for (const dx of [-1.35, 0.75]) {
+    feet.add(mesh(new RoundedBoxGeometry(0.85, 0.62, 2.15, 3, 0.06), MAT.graphiteDark, dx, -1.72, 0));
+    feet.add(mesh(new THREE.BoxGeometry(1.05, 0.14, 2.45), MAT.graphite, dx, -2.0, 0));
+  }
+  registerPart("feet", feet, [0, -1, 0], 0.55);
+
+  /* ---------- keadaan & animasi ---------- */
+  let explode = 0, explodeTarget = 0;
+  let xray = false;
+  const range = document.getElementById("explodeRange");
+  const hero = document.getElementById("heroMotor3d");
+
+  function applyExplode(v) {
+    for (const key in parts) {
+      const p = parts[key];
+      p.group.position.copy(p.base).addScaledVector(p.dir, p.dist * v);
+    }
+    const innerVisible = xray || v > 0.12;
+    winding.visible = innerVisible;
+    rotor.visible = innerVisible;
+    body.traverse((o) => {
+      if (o.isMesh && o.material === MAT.graphite) {
+        o.material.transparent = xray;
+        o.material.opacity = xray ? 0.28 : 1;
+      }
+    });
+  }
+  applyExplode(0);
+
+  range.addEventListener("input", () => { explodeTarget = range.value / 100; });
+
+  const spinBtn = document.getElementById("spinToggle");
+  spinBtn.addEventListener("click", () => {
+    controls.autoRotate = !controls.autoRotate;
+    spinBtn.setAttribute("aria-pressed", String(controls.autoRotate));
+    spinBtn.classList.toggle("is-off", !controls.autoRotate);
+  });
+  const xrayBtn = document.getElementById("xrayToggle");
+  xrayBtn.addEventListener("click", () => {
+    xray = !xray;
+    xrayBtn.setAttribute("aria-pressed", String(xray));
+    xrayBtn.classList.toggle("is-on", xray);
+    applyExplode(explode);
+  });
+
+  /* ---------- pilih bagian ---------- */
+  const FOCUS = {
+    terminal: { target: [0.15, 1.9, 0], dist: 6.2 },
+    corrosion: { target: [-0.4, 0.1, 0], dist: 7.4 },
+    winding: { target: [1.1, 0, 0], dist: 6.4 },
+    bearing: { target: [2.2, 0, 0], dist: 6.0 }
+  };
+  let camAnim = null;
+  function flyTo(target, dist) {
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    camAnim = {
+      t: 0,
+      fromT: controls.target.clone(), toT: new THREE.Vector3(...target),
+      fromP: camera.position.clone(),
+      toP: new THREE.Vector3(...target).addScaledVector(dir, dist)
+    };
+  }
+  function highlight(key) {
+    for (const k in parts) {
+      parts[k].group.traverse((o) => {
+        if (o.isMesh && o.material.emissive) {
+          o.material = o.material; // material bersama, sorotan lewat skala grup
+        }
+      });
+    }
+    for (const k in parts) {
+      const s = k === key ? 1.045 : 1;
+      parts[k].group.scale.setScalar(s);
+    }
+  }
+  function selectPart(key) {
+    if (!FOCUS[key]) return;
+    explodeTarget = Math.max(explodeTarget, 0.72);
+    range.value = String(Math.round(explodeTarget * 100));
+    controls.autoRotate = false;
+    spinBtn.setAttribute("aria-pressed", "false");
+    spinBtn.classList.add("is-off");
+    highlight(key);
+    flyTo(FOCUS[key].target, FOCUS[key].dist);
+    document.querySelectorAll("[data-part-chip]").forEach((b) =>
+      b.classList.toggle("is-active", b.getAttribute("data-part-chip") === key));
+    if (window.openMotorPart) window.openMotorPart(key);
+  }
+  window.selectMotorPart = selectPart;
+  window.resetMotor3d = function () {
+    explodeTarget = 0;
+    range.value = "0";
+    highlight(null);
+    flyTo([0.2, 0.15, 0], 10.4);
+    document.querySelectorAll("[data-part-chip]").forEach((b) => b.classList.remove("is-active"));
+  };
+  document.querySelectorAll("[data-part-chip]").forEach((b) =>
+    b.addEventListener("click", () => selectPart(b.getAttribute("data-part-chip"))));
+
+  const ray = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let downAt = null;
+  renderer.domElement.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", (e) => {
+    if (!downAt) return;
+    const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
+    downAt = null;
+    if (moved > 6) return; // itu gerakan memutar, bukan klik
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    ray.setFromCamera(pointer, camera);
+    const hits = ray.intersectObjects(motor.children, true);
+    for (const hit of hits) {
+      let key = hit.object.userData.partKey;
+      if (key === "fan" || key === "shield" || key === "shaft" || key === "rotor") key = "bearing";
+      if (key === "feet") key = "corrosion";
+      if (FOCUS[key]) { selectPart(key); return; }
+    }
+  });
+
+  function resize() {
+    const w = container.clientWidth || 640;
+    const h = container.clientHeight || 520;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(container);
+  resize();
+
+  const clock = new THREE.Clock();
+  (function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (Math.abs(explodeTarget - explode) > 0.0005) {
+      explode += (explodeTarget - explode) * Math.min(1, dt * 4.2);
+      applyExplode(explode);
+    }
+    if (camAnim) {
+      camAnim.t += dt / 1.05;
+      const k = camAnim.t >= 1 ? 1 : 1 - Math.pow(1 - camAnim.t, 3);
+      controls.target.lerpVectors(camAnim.fromT, camAnim.toT, k);
+      camera.position.lerpVectors(camAnim.fromP, camAnim.toP, k);
+      if (camAnim.t >= 1) camAnim = null;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+}

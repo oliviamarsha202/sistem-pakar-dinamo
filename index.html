@@ -38,12 +38,21 @@
       <p class="micro micro-right">CV. BHINEKA KARYA<br>FORWARD CHAINING × CERTAINTY FACTOR × YOLOV8</p>
     </div>
     <h1 class="hero-title" aria-label="Dinamo">DINAMO</h1>
-    <div class="hero-motor">
-      <img id="heroMotor" alt="Motor listrik industri 3 fasa dengan bagian kumparan terbuka">
-      <button class="hotspot" type="button" data-part="terminal" style="left:56%;top:27%" aria-label="Lihat kotak terminal"><span>Kotak Terminal</span></button>
-      <button class="hotspot" type="button" data-part="corrosion" style="left:38%;top:54%" aria-label="Lihat badan motor dan korosi"><span>Badan Motor</span></button>
-      <button class="hotspot" type="button" data-part="winding" style="left:63%;top:64%" aria-label="Lihat kumparan stator"><span>Kumparan Stator</span></button>
-      <button class="hotspot" type="button" data-part="bearing" style="left:79%;top:55%" aria-label="Lihat bearing dan poros"><span>Bearing</span></button>
+    <div class="hero-motor" id="heroMotor3d">
+      <div id="motor3d" aria-label="Model 3D interaktif motor listrik 3 fasa. Seret untuk memutar, klik bagian untuk melihat detail."></div>
+      <div class="motor-controls">
+        <div class="part-chips" role="group" aria-label="Pilih bagian motor">
+          <button type="button" data-part-chip="terminal">Kotak Terminal</button>
+          <button type="button" data-part-chip="corrosion">Badan Motor</button>
+          <button type="button" data-part-chip="winding">Kumparan Stator</button>
+          <button type="button" data-part-chip="bearing">Bearing</button>
+        </div>
+        <label class="explode-control">Bongkar
+          <input type="range" id="explodeRange" min="0" max="100" value="0" aria-label="Geser untuk membongkar komponen dinamo">
+        </label>
+        <button type="button" class="chip-btn" id="spinToggle" aria-pressed="true">Putar otomatis</button>
+        <button type="button" class="chip-btn" id="xrayToggle" aria-pressed="false">X-Ray</button>
+      </div>
       <div class="part-overlay" id="partOverlay" aria-hidden="true">
         <button class="part-close" type="button" id="partClose" aria-label="Kembali ke dinamo utuh">×</button>
         <div class="part-overlay-copy">
@@ -53,11 +62,10 @@
           <ul id="partMeta"></ul>
           <div class="result-actions">
             <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Diagnosis Bagian Ini <span class="btn-arrow" aria-hidden="true">→</span></a>
-
           </div>
         </div>
       </div>
-      <p class="sim-note">klik titik oranye, bagian motor akan membuka di tempat · ilustrasi</p>
+      <p class="sim-note">seret untuk memutar 360° · klik bagian dinamo · geser Bongkar untuk membedah · model 3D ilustrasi</p>
     </div>
     <div class="hero-bottom">
       <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Mulai Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
@@ -204,5 +212,9 @@
 <script src="assets/js/knowledge-base.js"></script>
 <script src="assets/js/engine.js"></script>
 <script src="assets/js/app.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="assets/js/motor3d.js"></script>
 </body>
 </html>

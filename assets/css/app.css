@@ -454,3 +454,30 @@ body{background:var(--bg)}
   .part-close{right:0}
   .hero-motor.is-open>img{transform:translateX(10%) scale(2.0)}
 }
+
+/* ---------- dinamo 3D interaktif tanpa background ---------- */
+.hero-motor{width:min(880px,96vw);margin-top:-3.5vw}
+.hero-motor.is-open{width:min(880px,96vw)}
+#motor3d{width:100%;height:min(560px,72vw);cursor:grab;touch-action:none}
+#motor3d:active{cursor:grabbing}
+#motor3d canvas{display:block}
+.motor-controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;margin-top:6px}
+.part-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.part-chips button,.chip-btn{border:1.5px solid #101010;background:transparent;color:var(--ink);
+  border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;font-size:15px;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease}
+.part-chips button:hover,.chip-btn:hover{background:#101010;color:#fff}
+.part-chips button.is-active{background:var(--orange);border-color:var(--orange);color:#fff}
+.chip-btn.is-off{opacity:.45}
+.chip-btn.is-on{background:var(--orange);border-color:var(--orange);color:#fff}
+.explode-control{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.explode-control input[type="range"]{width:170px;accent-color:var(--orange);cursor:pointer}
+.part-overlay-copy{left:0;top:50%;bottom:auto;transform:translate(-30px,-50%)}
+.hero-motor.is-open .part-overlay-copy{transform:translate(0,-50%)}
+.part-close{top:8px;right:8px}
+@media (max-width:900px){
+  #motor3d{height:min(460px,88vw)}
+  .part-overlay-copy{top:auto;bottom:0;transform:translateY(24px);width:min(340px,92%)}
+  .hero-motor.is-open .part-overlay-copy{transform:none}
+}
