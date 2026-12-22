@@ -40,29 +40,29 @@
     <h1 class="hero-title" aria-label="Dinamo">DINAMO</h1>
     <div class="hero-motor">
       <img id="heroMotor" alt="Motor listrik industri 3 fasa dengan bagian kumparan terbuka">
-      <button class="hotspot" type="button" data-part="terminal" style="left:58%;top:16%" aria-label="Lihat kotak terminal"><span>Kotak Terminal</span></button>
-      <button class="hotspot" type="button" data-part="corrosion" style="left:34%;top:52%" aria-label="Lihat badan motor dan korosi"><span>Badan Motor</span></button>
-      <button class="hotspot" type="button" data-part="winding" style="left:66%;top:68%" aria-label="Lihat kumparan stator"><span>Kumparan Stator</span></button>
-      <button class="hotspot" type="button" data-part="bearing" style="left:84%;top:52%" aria-label="Lihat bearing dan poros"><span>Bearing</span></button>
-      <p class="sim-note">klik titik oranye untuk melihat bagian motor · ilustrasi</p>
+      <button class="hotspot" type="button" data-part="terminal" style="left:56%;top:27%" aria-label="Lihat kotak terminal"><span>Kotak Terminal</span></button>
+      <button class="hotspot" type="button" data-part="corrosion" style="left:38%;top:54%" aria-label="Lihat badan motor dan korosi"><span>Badan Motor</span></button>
+      <button class="hotspot" type="button" data-part="winding" style="left:63%;top:64%" aria-label="Lihat kumparan stator"><span>Kumparan Stator</span></button>
+      <button class="hotspot" type="button" data-part="bearing" style="left:79%;top:55%" aria-label="Lihat bearing dan poros"><span>Bearing</span></button>
+      <div class="part-overlay" id="partOverlay" aria-hidden="true">
+        <img id="partImg" alt="">
+        <div class="part-overlay-copy">
+          <p class="micro" id="partCode"></p>
+          <h3 id="partTitle"></h3>
+          <p id="partDesc"></p>
+          <ul id="partMeta"></ul>
+          <div class="result-actions">
+            <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Diagnosis Bagian Ini <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <button class="btn btn-ghost" type="button" id="partClose">Kembali ke Dinamo</button>
+          </div>
+        </div>
+      </div>
+      <p class="sim-note">klik titik oranye, bagian motor akan membuka di tempat · ilustrasi</p>
     </div>
     <div class="hero-bottom">
       <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Mulai Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
       <p class="hero-hint">Pilih gejala, tambahkan foto, sistem menjalankan Forward Chaining + Certainty Factor.</p>
     </div>
-    <article class="part-detail" id="partDetail" hidden>
-      <figure><img id="partImg" alt=""></figure>
-      <div class="part-copy">
-        <p class="micro" id="partCode"></p>
-        <h3 id="partTitle"></h3>
-        <p id="partDesc"></p>
-        <ul id="partMeta"></ul>
-        <div class="result-actions">
-          <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Diagnosis Bagian Ini <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <button class="btn btn-ghost" type="button" id="partClose">Tutup</button>
-        </div>
-      </div>
-    </article>
   </section>
 
   <!-- ============ MASUK ============ -->

@@ -84,7 +84,7 @@
     G04: "terminal", G06: "terminal", G07: "terminal" };
   var FAULT_PART = { K01: "winding", K02: "bearing", K03: "terminal", K04: "winding", K05: "corrosion" };
 
-  function openPart(key) {
+  function openPart(key, btn) {
     var part = PARTS[key];
     if (!part) return;
     $("#partImg").src = window.PART_IMAGES[key];
@@ -95,20 +95,27 @@
     $("#partMeta").innerHTML = part.meta.map(function (m) {
       return "<li><span>" + esc(m[0]) + "</span><span>" + esc(m[1]) + "</span></li>";
     }).join("");
-    var detail = $("#partDetail");
-    detail.hidden = false;
+    var hero = document.querySelector(".hero-motor");
+    if (btn) {
+      hero.style.setProperty("--ox", btn.style.left);
+      hero.style.setProperty("--oy", btn.style.top);
+    }
+    $("#partOverlay").setAttribute("aria-hidden", "false");
+    hero.classList.add("is-open");
     Object.keys(part.symptoms).forEach(function (c) {
       if (!(c in state.selected)) state.selected[c] = part.symptoms[c];
     });
     renderSymptoms();
     updatePremise();
     updateDiagnosisVisual(key);
-    detail.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   $$(".hotspot").forEach(function (btn) {
-    btn.addEventListener("click", function () { openPart(btn.getAttribute("data-part")); });
+    btn.addEventListener("click", function () { openPart(btn.getAttribute("data-part"), btn); });
   });
-  $("#partClose").addEventListener("click", function () { $("#partDetail").hidden = true; });
+  $("#partClose").addEventListener("click", function () {
+    document.querySelector(".hero-motor").classList.remove("is-open");
+    $("#partOverlay").setAttribute("aria-hidden", "true");
+  });
 
   function updateDiagnosisVisual(partKey) {
     var img = $("#diagnosisVisual");
