@@ -54,9 +54,35 @@ function init() {
   ground.receiveShadow = true;
   scene.add(ground);
 
+  function noiseTexture(base, speck, n = 2600, size = 512) {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d");
+    g.fillStyle = base; g.fillRect(0, 0, size, size);
+    for (let i = 0; i < n; i++) {
+      g.fillStyle = speck[Math.floor(Math.random() * speck.length)];
+      g.globalAlpha = 0.05 + Math.random() * 0.16;
+      const r = 0.6 + Math.random() * 2.6;
+      g.beginPath(); g.arc(Math.random() * size, Math.random() * size, r, 0, 7); g.fill();
+    }
+    g.globalAlpha = 0.05;
+    for (let i = 0; i < 130; i++) { // goresan halus
+      g.strokeStyle = speck[i % speck.length];
+      const y = Math.random() * size;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(size, y + (Math.random() - 0.5) * 14); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }
+  const paintTex = noiseTexture("#4d5561", ["#39404b", "#626b78", "#2e343e", "#7a828f"]);
+  paintTex.repeat.set(3, 2);
+  const darkTex = noiseTexture("#333a44", ["#232830", "#454e5b", "#1b1f26"]);
+  darkTex.repeat.set(3, 2);
   const MAT = {
-    graphite: new THREE.MeshStandardMaterial({ color: 0x565e6a, roughness: 0.38, metalness: 0.62, envMapIntensity: 1.15 }),
-    graphiteDark: new THREE.MeshStandardMaterial({ color: 0x39404b, roughness: 0.44, metalness: 0.6, envMapIntensity: 1.05 }),
+    graphite: new THREE.MeshPhysicalMaterial({ map: paintTex, roughness: 0.42, metalness: 0.55, clearcoat: 0.55, clearcoatRoughness: 0.35, envMapIntensity: 1.15 }),
+    graphiteDark: new THREE.MeshPhysicalMaterial({ map: darkTex, roughness: 0.48, metalness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.4, envMapIntensity: 1.05 }),
     steel: new THREE.MeshStandardMaterial({ color: 0xc9ced6, roughness: 0.24, metalness: 0.95 }),
     steelDark: new THREE.MeshStandardMaterial({ color: 0x7d8593, roughness: 0.34, metalness: 0.92 }),
     copper: new THREE.MeshStandardMaterial({ color: 0xb4652a, roughness: 0.34, metalness: 0.9, emissive: 0x2a0e00 }),
@@ -114,6 +140,20 @@ function init() {
   const ring = mesh(new THREE.TorusGeometry(1.44, 0.035, 14, 72), MAT.orange, 1.22, 0, 0);
   ring.rotation.y = Math.PI / 2;
   body.add(ring);
+  // nameplate spesifikasi
+  const plateC = document.createElement("canvas"); plateC.width = 512; plateC.height = 300;
+  const pg = plateC.getContext("2d");
+  pg.fillStyle = "#c8cdd4"; pg.fillRect(0, 0, 512, 300);
+  pg.fillStyle = "#14161a"; pg.fillRect(0, 0, 512, 62);
+  pg.fillStyle = "#ff7a1a"; pg.font = "bold 34px Arial"; pg.fillText("MOTOR 3 FASA", 24, 43);
+  pg.fillStyle = "#22252b"; pg.font = "26px Arial";
+  ["380 V   50 Hz   1450 rpm", "7,5 kW   IP55   Kelas F", "CV. BHINEKA KARYA"].forEach((t, i) => pg.fillText(t, 24, 118 + i * 52));
+  pg.strokeStyle = "#8b929d"; pg.lineWidth = 6; pg.strokeRect(6, 6, 500, 288);
+  const plateTex = new THREE.CanvasTexture(plateC); plateTex.colorSpace = THREE.SRGBColorSpace;
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 0.03),
+    new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.35, metalness: 0.7 }));
+  plate.position.set(-0.35, 0.55, 1.56); plate.rotation.x = -0.36;
+  body.add(plate);
   registerPart("corrosion", body, [0, 0, 0], 0);
 
   /* ---- Tutup kipas belakang ---- */
@@ -128,6 +168,12 @@ function init() {
     slot.rotation.x = -a;
     fan.add(slot);
   }
+  for (const r of [0.45, 0.72, 0.99, 1.24]) {
+    const grille = mesh(new THREE.TorusGeometry(r, 0.022, 8, 64), MAT.steelDark, -2.62, 0, 0);
+    grille.rotation.y = Math.PI / 2;
+    fan.add(grille);
+  }
+  fan.add(mesh(cylX(0.2, 0.12), MAT.graphiteDark, -2.62, 0, 0));
   registerPart("fan", fan, [-1, 0, 0], 1.5);
 
   /* ---- Kumparan stator tembaga (terlihat saat dibongkar / X-Ray) ---- */
@@ -143,6 +189,13 @@ function init() {
     winding.add(coil);
     const bar = mesh(cylX(0.1, 2.5, 12), MAT.copper, -0.3, Math.sin(a) * 0.94, Math.cos(a) * 0.94);
     winding.add(bar);
+  }
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    const wire = mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 20),
+      i % 2 ? MAT.copper : MAT.copperBright, 1.14, Math.sin(a) * 0.82, Math.cos(a) * 0.82);
+    wire.rotation.y = Math.PI / 2;
+    winding.add(wire);
   }
   winding.visible = false;
   registerPart("winding", winding, [1, 0, 0], 0.9);
@@ -186,6 +239,10 @@ function init() {
     2.14, -0.52, 0.18);
   grease.scale.set(0.7, 1.5, 0.9);
   bearing.add(grease);
+  const seal = mesh(new THREE.TorusGeometry(0.41, 0.07, 12, 44),
+    new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.85, metalness: 0.05 }), 2.24, 0, 0);
+  seal.rotation.y = Math.PI / 2;
+  bearing.add(seal);
   registerPart("bearing", bearing, [1, 0, 0], 2.1);
 
   /* ---- Poros keluaran ---- */
@@ -210,6 +267,16 @@ function init() {
   for (let i = 0; i < 3; i++) {
     terminal.add(mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 16), MAT.copperBright, -0.35 + i * 0.5, 2.32, 0));
   }
+  // kabel keluar + mata angkat (lifting eye)
+  const cableCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.35, 1.86, 0), new THREE.Vector3(2.0, 1.72, 0.25),
+    new THREE.Vector3(2.45, 1.15, 0.55), new THREE.Vector3(2.6, 0.35, 0.8)
+  ]);
+  terminal.add(mesh(new THREE.TubeGeometry(cableCurve, 32, 0.085, 12),
+    new THREE.MeshStandardMaterial({ color: 0x17181b, roughness: 0.72, metalness: 0.05 })));
+  const eye = mesh(new THREE.TorusGeometry(0.21, 0.055, 12, 32), MAT.steelDark, -0.85, 1.78, 0);
+  terminal.add(eye);
+  terminal.add(mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.3, 12), MAT.steelDark, -0.85, 1.52, 0));
   registerPart("terminal", terminal, [0, 1, 0], 1.35);
 
   /* ---- Kaki dudukan ---- */
