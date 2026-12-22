@@ -87,8 +87,6 @@
   function openPart(key, btn) {
     var part = PARTS[key];
     if (!part) return;
-    $("#partImg").src = window.PART_IMAGES[key];
-    $("#partImg").alt = "Gambar dekat " + part.title.toLowerCase() + " motor listrik 3 fasa";
     $("#partCode").textContent = part.code;
     $("#partTitle").textContent = part.title;
     $("#partDesc").textContent = part.desc;
@@ -388,8 +386,6 @@
 
   /* ---------- init ---------- */
   $("#heroMotor").src = window.MOTOR_IMAGE;
-  $("#halfLeft").src = window.MOTOR_IMAGE;
-  $("#halfRight").src = window.MOTOR_IMAGE;
   updateDiagnosisVisual(null);
   applyRole();
   renderSymptoms();
