@@ -199,7 +199,32 @@ function init() {
     fan.add(grille);
   }
   fan.add(mesh(cylX(0.2, 0.12), MAT.graphiteDark, -2.62, 0, 0));
+  for (const r of [0.35, 0.58, 0.81, 1.04]) {
+    const vent = mesh(new THREE.TorusGeometry(r, 0.035, 8, 56),
+      new THREE.MeshStandardMaterial({ color: 0x1e2126, roughness: 0.8 }), -2.6, 0, 0);
+    vent.rotation.y = Math.PI / 2;
+    fan.add(vent);
+  }
   registerPart("fan", fan, [-1, 0, 0], 2.6);
+
+  /* ---- End bell belakang ---- */
+  const rearBell = new THREE.Group();
+  rearBell.add(mesh(cylX(1.44, 0.42), MAT.graphite, -1.98, 0, 0));
+  rearBell.add(mesh(cylX(0.72, 0.3), MAT.graphiteDark, -2.28, 0, 0));
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + 0.26;
+    rearBell.add(mesh(cylX(0.09, 0.16, 6), MAT.steelDark, -2.2, Math.sin(a) * 1.22, Math.cos(a) * 1.22));
+  }
+  registerPart("rearBell", rearBell, [-1, 0, 0], 1.15);
+
+  /* ---- Tie rod panjang (terlihat saat dibongkar) ---- */
+  const tieRods = new THREE.Group();
+  for (let i = 0; i < 4; i++) {
+    const a = Math.PI / 4 + (i / 4) * Math.PI * 2;
+    tieRods.add(mesh(cylX(0.035, 8.6, 10), MAT.steel, 0.6, Math.sin(a) * 1.3, Math.cos(a) * 1.3));
+  }
+  tieRods.visible = false;
+  scene.add(tieRods);
 
   /* ---- Kipas pendingin (cooling fan) ---- */
   const coolingFan = new THREE.Group();
@@ -212,7 +237,7 @@ function init() {
     blade.rotation.x = -a + 0.5;
     coolingFan.add(blade);
   }
-  registerPart("coolingFan", coolingFan, [-1, 0, 0], 1.7);
+  registerPart("coolingFan", coolingFan, [-1, 0, 0], 1.95);
 
   /* ---- Kumparan stator tembaga (terlihat saat dibongkar / X-Ray) ---- */
   const winding = new THREE.Group();
@@ -242,13 +267,18 @@ function init() {
 
   /* ---- Rotor + poros ---- */
   const rotor = new THREE.Group();
-  rotor.add(mesh(cylX(0.62, 2.6), MAT.steelDark, -0.25, 0, 0));
+  rotor.add(mesh(cylX(0.62, 2.6), new THREE.MeshStandardMaterial({ color: 0x2b2e34, roughness: 0.45, metalness: 0.75 }), -0.25, 0, 0));
+  for (const rx of [-1.5, 1.0]) {
+    const endRing = mesh(new THREE.TorusGeometry(0.58, 0.09, 12, 44), MAT.copper, rx, 0, 0);
+    endRing.rotation.y = Math.PI / 2;
+    rotor.add(endRing);
+  }
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
     rotor.add(mesh(cylX(0.045, 2.6, 8), MAT.copperBright, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
   }
   rotor.visible = false;
-  registerPart("rotor", rotor, [1, 0, 0], 2.2);
+  registerPart("rotor", rotor, [1, 0, 0], 2.5);
 
   /* ---- Tutup depan (endshield) ---- */
   const shield = new THREE.Group();
@@ -268,7 +298,7 @@ function init() {
   const shieldRing = mesh(new THREE.TorusGeometry(1.34, 0.05, 12, 64), MAT.graphiteDark, 1.76, 0, 0);
   shieldRing.rotation.y = Math.PI / 2;
   shield.add(shieldRing);
-  registerPart("shield", shield, [1, 0, 0], 3.6);
+  registerPart("shield", shield, [1, 0, 0], 4.3);
 
   /* ---- Bearing ---- */
   const bearing = new THREE.Group();
@@ -293,7 +323,7 @@ function init() {
     new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.85, metalness: 0.05 }), 2.24, 0, 0);
   seal.rotation.y = Math.PI / 2;
   bearing.add(seal);
-  registerPart("bearing", bearing, [1, 0, 0], 2.9);
+  registerPart("bearing", bearing, [1, 0, 0], 3.3);
 
   /* ---- Poros keluaran ---- */
   const shaft = new THREE.Group();
@@ -305,7 +335,7 @@ function init() {
   chamfer.rotation.z = -Math.PI / 2;
   shaft.add(chamfer);
   shaft.add(mesh(cylX(0.05, 0.04, 16), MAT.graphiteDark, 3.75, 0, 0));
-  registerPart("shaft", shaft, [1, 0, 0], 2.2);
+  registerPart("shaft", shaft, [1, 0, 0], 2.5);
 
   /* ---- Kotak terminal ---- */
   const terminal = new THREE.Group();
@@ -359,6 +389,7 @@ function init() {
     const innerVisible = xray || v > 0.12;
     winding.visible = innerVisible;
     rotor.visible = innerVisible;
+    tieRods.visible = v > 0.25;
     for (const shell of [body, fan, shield]) {
       shell.traverse((o) => {
         if (!o.isMesh) return;
