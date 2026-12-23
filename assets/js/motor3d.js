@@ -141,7 +141,11 @@ function init() {
   }
   /* ---- Badan motor (stator housing) + sirip pendingin ---- */
   const body = new THREE.Group();
-  body.add(mesh(cylX(1.38, 3.1), MAT.graphite, -0.35, 0, 0));
+  const bodyGeo = new THREE.CylinderGeometry(1.38, 1.38, 3.1, 56, 1, true);
+  bodyGeo.rotateZ(Math.PI / 2);
+  const bodyTube = mesh(bodyGeo, MAT.graphite.clone(), -0.35, 0, 0);
+  bodyTube.material.side = THREE.DoubleSide;
+  body.add(bodyTube);
   for (let i = 0; i < 40; i++) {
     const a = (i / 40) * Math.PI * 2;
     if (Math.sin(a) < -0.88) continue;
