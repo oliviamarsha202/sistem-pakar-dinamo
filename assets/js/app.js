@@ -22,7 +22,7 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   /* ---------- navigasi ---------- */
-  var PAGES = ["beranda", "tentang", "masuk", "diagnosis", "hasil", "riwayat", "basis-pengetahuan", "pengguna"];
+  var PAGES = ["beranda", "tentang", "dashboard", "masuk", "diagnosis", "hasil", "riwayat", "basis-pengetahuan", "pengguna"];
   function showPage(name) {
     if (PAGES.indexOf(name) === -1) name = "beranda";
     PAGES.forEach(function (p) {
@@ -31,11 +31,14 @@
     $$(".main-nav a").forEach(function (a) {
       a.classList.toggle("is-active", a.getAttribute("data-nav") === name);
     });
-    document.body.classList.toggle("in-app", ["diagnosis","hasil","riwayat","basis-pengetahuan","pengguna"].indexOf(name) !== -1);
+    document.body.classList.toggle("in-app", ["dashboard","diagnosis","hasil","riwayat","basis-pengetahuan","pengguna"].indexOf(name) !== -1);
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (name === "riwayat") renderHistory();
   }
-  function route() { showPage((location.hash || "#beranda").slice(1)); }
+  var ROUTES = { "": "beranda", "motor-3d": "beranda", "about": "tentang", "login": "masuk",
+    "app/dashboard": "dashboard", "app/diagnosis": "diagnosis", "app/results": "hasil",
+    "app/history": "riwayat", "app/knowledge-base": "basis-pengetahuan", "app/users": "pengguna" };
+  function route() { var h = (location.hash || "#beranda").slice(1); showPage(ROUTES[h] || h); }
   window.addEventListener("hashchange", route);
 
   /* ---------- peran ---------- */
@@ -401,3 +404,22 @@ var el=document.getElementById("statHistory");if(el)el.textContent=String(h.leng
 
 (function(){var b=document.getElementById("sidebarToggle");
 if(b)b.addEventListener("click",function(){document.body.classList.toggle("sidebar-collapsed")})})();
+
+/* dashboard + pencarian KB dari data nyata */
+(function(){
+  try{var h=JSON.parse(localStorage.getItem("spd-history")||"[]");
+    var t=document.getElementById("dashTotal"); if(t)t.textContent=String(h.length);
+    var counts={}; h.forEach(function(x){var k=(x.top&&x.top.code)||x.fault||"—";counts[k]=(counts[k]||0)+1});
+    var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]})[0];
+    var el=document.getElementById("dashTop"); if(el&&top)el.textContent=top;
+    var r=document.getElementById("dashRecent");
+    if(r)r.innerHTML=h.length?("<p class=\"micro\">AKTIVITAS TERAKHIR</p><ul>"+h.slice(0,5).map(function(x){
+      return "<li>"+((x.top&&x.top.code)||"Diagnosis")+" · "+(x.date||"")+"</li>"}).join("")+"</ul>")
+      :"<p>Belum ada diagnosis di browser ini. Mulai diagnosis pertama yuk.</p>";
+  }catch(e){}
+  var q=document.getElementById("kbSearch");
+  if(q)q.addEventListener("input",function(){
+    var v=q.value.toLowerCase();
+    document.querySelectorAll("#kbBody tr,#kbBody article,#kbBody li").forEach(function(row){
+      row.style.display=row.textContent.toLowerCase().indexOf(v)===-1?"none":"";});});
+})();

@@ -556,3 +556,6 @@ body.sidebar-collapsed .app-sidebar{width:76px;padding:28px 12px}
 body.sidebar-collapsed.in-app main,body.sidebar-collapsed.in-app .topbar{margin-left:76px}
 .app-sidebar{transition:width .3s ease}
 @media (max-width:900px){.how-grid ol{grid-template-columns:1fr 1fr}}
+
+.kb-search{display:block;margin:0 0 20px;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em}
+.kb-search input{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid var(--ink);background:#fff;font:inherit}

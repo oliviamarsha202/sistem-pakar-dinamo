@@ -32,7 +32,8 @@
 
 <aside class="app-sidebar" aria-label="Technical workspace">
   <p class="micro">DINAMO<br>TECHNICAL WORKSPACE</p><button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="Ciutkan sidebar">⇤</button>
-  <a href="#diagnosis" data-nav="diagnosis">Dashboard · Diagnosis</a>
+  <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+  <a href="#diagnosis" data-nav="diagnosis">Diagnosis</a>
   <a href="#beranda" data-nav="beranda">3D Visualization</a>
   <a href="#riwayat" data-nav="riwayat">History</a>
   <a class="admin-only" href="#basis-pengetahuan" data-nav="basis-pengetahuan">Knowledge Base <span>Admin</span></a>
@@ -106,6 +107,24 @@
       <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Start Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#beranda" data-nav="beranda">Explore 3D Motor</a>
     </div>
+  </section>
+
+  <!-- ============ DASHBOARD APLIKASI ============ -->
+  <section class="page" id="page-dashboard">
+    <div class="page-head">
+      <p class="micro">AREA 02 · APPLICATION</p>
+      <h2 class="page-title page-title-long">DASHBOARD</h2>
+      <p class="page-lede">Ringkasan dari diagnosis yang tersimpan di browser ini. Belum tersambung database Laravel/MySQL.</p>
+    </div>
+    <div class="admin-stats">
+      <div><strong id="dashTotal">0</strong><span>Total diagnosis</span></div>
+      <div><strong id="dashTop">—</strong><span>Kerusakan tersering</span></div>
+      <div><strong>10</strong><span>Gejala G01–G10</span></div>
+      <div><strong>5</strong><span>Aturan R1–R5</span></div>
+      <div><strong>YOLO</strong><span>Belum aktif</span></div>
+    </div>
+    <div id="dashRecent"></div>
+    <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Start Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
   </section>
 
   <!-- ============ TENTANG ============ -->
@@ -242,7 +261,7 @@
       <div><strong id="statHistory">0</strong><span>Diagnosis di browser ini</span></div>
     </div>
     <div class="kb-warning"><strong>Belum divalidasi pakar ya.</strong> Angka CF di sini masih rancangan awal proposal, bukan hasil validasi dan bukan hasil penelitian.</div>
-    <div id="kbBody"></div>
+    <label class="kb-search">Cari basis pengetahuan <input type="search" id="kbSearch" placeholder="G01, bearing, R1…"></label><div id="kbBody"></div>
   </section>
 
   <!-- ============ PENGGUNA ============ -->
