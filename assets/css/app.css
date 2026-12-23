@@ -502,3 +502,17 @@ body{background:var(--bg)}
 .reveal.is-in{opacity:1;transform:none}
 @media (max-width:760px){.workflow-steps{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.page,.reveal{animation:none;transition:none;opacity:1;transform:none}}
+
+/* ===== EDITORIAL LAPIS 2 ===== */
+.spec-strip{display:flex;flex-wrap:wrap;gap:0;border-block:1px solid var(--ink);margin:10px 0 34px}
+.spec-strip span{flex:1 1 150px;padding:16px 18px;border-right:1px solid var(--line);
+  font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.spec-strip span:last-child{border-right:0}
+.spec-strip em{display:block;font-size:26px;color:var(--ink);letter-spacing:0}
+.result-hero{border-top:3px solid var(--ink);padding-top:40px}
+.result-motor img{border-radius:0}
+.page:nth-of-type(even){background:linear-gradient(180deg,transparent,rgba(23,23,23,.025))}
+.symptom-panel,.evidence-panel,.kb-card,.history-card{transition:transform .25s ease,box-shadow .25s ease}
+.symptom-panel:hover,.evidence-panel:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(23,23,23,.08)}
+.workflow-steps li.is-current{box-shadow:inset 0 -4px 0 var(--orange)}
+a,button{transition:color .18s ease,background .18s ease,transform .18s ease}
