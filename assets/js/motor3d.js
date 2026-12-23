@@ -176,9 +176,9 @@ function init() {
     new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.35, metalness: 0.7 }));
   plate.scale.set(0.82, 0.82, 1); plate.position.set(-0.35, 0.38, 1.5); plate.rotation.x = -0.26;
   body.add(plate);
-  const labelV02 = makeLabel("V02 · Korosi badan", "#c96a2b");
-  labelV02.position.set(-0.9, 2.05, 0.9);
-  body.add(labelV02);
+  const frameMouth = mesh(new THREE.TorusGeometry(1.18, 0.16, 14, 56), MAT.graphiteDark, 1.18, 0, 0);
+  frameMouth.rotation.y = Math.PI / 2;
+  body.add(frameMouth);
   registerPart("corrosion", body, [0, 0, 0], 0);
 
   /* ---- Tutup kipas belakang ---- */
@@ -199,7 +199,20 @@ function init() {
     fan.add(grille);
   }
   fan.add(mesh(cylX(0.2, 0.12), MAT.graphiteDark, -2.62, 0, 0));
-  registerPart("fan", fan, [-1, 0, 0], 1.5);
+  registerPart("fan", fan, [-1, 0, 0], 2.6);
+
+  /* ---- Kipas pendingin (cooling fan) ---- */
+  const coolingFan = new THREE.Group();
+  coolingFan.add(mesh(cylX(0.34, 0.3), MAT.graphiteDark, -2.05, 0, 0));
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2;
+    const blade = mesh(new THREE.BoxGeometry(0.08, 0.95, 0.42),
+      new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.6, metalness: 0.3 }),
+      -2.05, Math.sin(a) * 0.78, Math.cos(a) * 0.78);
+    blade.rotation.x = -a + 0.5;
+    coolingFan.add(blade);
+  }
+  registerPart("coolingFan", coolingFan, [-1, 0, 0], 1.7);
 
   /* ---- Kumparan stator tembaga (terlihat saat dibongkar / X-Ray) ---- */
   const winding = new THREE.Group();
@@ -224,11 +237,8 @@ function init() {
     wire.rotation.y = Math.PI / 2;
     winding.add(wire);
   }
-  const labelV01 = makeLabel("V01 · Kumparan terbakar", "#ff6a00");
-  labelV01.position.set(1.15, 1.75, 0);
-  winding.add(labelV01);
   winding.visible = false;
-  registerPart("winding", winding, [1, 0, 0], 0.9);
+  registerPart("winding", winding, [1, 0, 0], 0.35);
 
   /* ---- Rotor + poros ---- */
   const rotor = new THREE.Group();
@@ -238,7 +248,7 @@ function init() {
     rotor.add(mesh(cylX(0.045, 2.6, 8), MAT.copperBright, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
   }
   rotor.visible = false;
-  registerPart("rotor", rotor, [1, 0, 0], 1.7);
+  registerPart("rotor", rotor, [1, 0, 0], 2.2);
 
   /* ---- Tutup depan (endshield) ---- */
   const shield = new THREE.Group();
@@ -258,7 +268,7 @@ function init() {
   const shieldRing = mesh(new THREE.TorusGeometry(1.34, 0.05, 12, 64), MAT.graphiteDark, 1.76, 0, 0);
   shieldRing.rotation.y = Math.PI / 2;
   shield.add(shieldRing);
-  registerPart("shield", shield, [1, 0, 0], 1.15);
+  registerPart("shield", shield, [1, 0, 0], 3.6);
 
   /* ---- Bearing ---- */
   const bearing = new THREE.Group();
@@ -283,10 +293,7 @@ function init() {
     new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.85, metalness: 0.05 }), 2.24, 0, 0);
   seal.rotation.y = Math.PI / 2;
   bearing.add(seal);
-  const labelV03 = makeLabel("V03 · Pelumas bocor", "#8a5a1e");
-  labelV03.position.set(2.12, -1.35, 0);
-  bearing.add(labelV03);
-  registerPart("bearing", bearing, [1, 0, 0], 2.1);
+  registerPart("bearing", bearing, [1, 0, 0], 2.9);
 
   /* ---- Poros keluaran ---- */
   const shaft = new THREE.Group();
@@ -298,7 +305,7 @@ function init() {
   chamfer.rotation.z = -Math.PI / 2;
   shaft.add(chamfer);
   shaft.add(mesh(cylX(0.05, 0.04, 16), MAT.graphiteDark, 3.75, 0, 0));
-  registerPart("shaft", shaft, [1, 0, 0], 2.9);
+  registerPart("shaft", shaft, [1, 0, 0], 2.2);
 
   /* ---- Kotak terminal ---- */
   const terminal = new THREE.Group();
