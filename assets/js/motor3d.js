@@ -296,7 +296,7 @@ function init() {
     winding.add(mouthCoil);
   }
   winding.visible = false;
-  registerPart("winding", winding, [1, 0, 0], 1.35);
+  registerPart("winding", winding, [1, 0, 0], 0);
 
   /* ---- Rotor + poros ---- */
   const rotor = new THREE.Group();
@@ -322,7 +322,7 @@ function init() {
     rotor.add(blade);
   }
   rotor.visible = false;
-  registerPart("rotor", rotor, [1, 0, 0], 3.3);
+  registerPart("rotor", rotor, [1, 0, 0], 3.9);
 
   /* ---- Tutup depan (endshield) ---- */
   const shield = new THREE.Group();
@@ -345,7 +345,7 @@ function init() {
   const shieldRing = mesh(new THREE.TorusGeometry(1.34, 0.05, 12, 64), MAT.graphiteDark, 1.76, 0, 0);
   shieldRing.rotation.y = Math.PI / 2;
   shield.add(shieldRing);
-  registerPart("shield", shield, [1, 0, 0], 5.2);
+  registerPart("shield", shield, [1, 0, 0], 5.8);
 
   /* ---- Bearing ---- */
   const bearing = new THREE.Group();
@@ -370,7 +370,7 @@ function init() {
     new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.85, metalness: 0.05 }), 2.24, 0, 0);
   seal.rotation.y = Math.PI / 2;
   bearing.add(seal);
-  registerPart("bearing", bearing, [1, 0, 0], 4.2);
+  registerPart("bearing", bearing, [1, 0, 0], 4.8);
 
   /* ---- Poros keluaran ---- */
   const shaft = new THREE.Group();
@@ -382,7 +382,7 @@ function init() {
   chamfer.rotation.z = -Math.PI / 2;
   shaft.add(chamfer);
   shaft.add(mesh(cylX(0.05, 0.04, 16), MAT.graphiteDark, 4.59, 0, 0));
-  registerPart("shaft", shaft, [1, 0, 0], 3.3);
+  registerPart("shaft", shaft, [1, 0, 0], 3.9);
 
   /* ---- Kotak terminal ---- */
   const terminal = new THREE.Group();
