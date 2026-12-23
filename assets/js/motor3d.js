@@ -275,15 +275,20 @@ function init() {
   }
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
-    rotor.add(mesh(cylX(0.045, 2.6, 8), MAT.copperBright, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
+    rotor.add(mesh(cylX(0.028, 2.6, 8), MAT.copper, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
   }
+  rotor.add(mesh(cylX(0.58, 0.1), MAT.steelDark, 1.02, 0, 0));
+  rotor.add(mesh(cylX(0.58, 0.1), MAT.steelDark, -1.52, 0, 0));
   rotor.visible = false;
   registerPart("rotor", rotor, [1, 0, 0], 2.5);
 
   /* ---- Tutup depan (endshield) ---- */
   const shield = new THREE.Group();
   shield.add(mesh(cylX(1.46, 0.55), MAT.graphite, 1.48, 0, 0));
-  shield.add(mesh(cylX(0.86, 0.34), MAT.graphiteDark, 1.88, 0, 0));
+  shield.add(mesh(cylX(0.86, 0.34), MAT.graphite, 1.88, 0, 0));
+  const shieldHole = mesh(new THREE.TorusGeometry(0.34, 0.07, 12, 40), MAT.graphiteDark, 2.06, 0, 0);
+  shieldHole.rotation.y = Math.PI / 2;
+  shield.add(shieldHole);
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2 + 0.26;
     shield.add(mesh(cylX(0.09, 0.16, 6), MAT.steelDark, 1.8, Math.sin(a) * 1.24, Math.cos(a) * 1.24));
@@ -327,14 +332,14 @@ function init() {
 
   /* ---- Poros keluaran ---- */
   const shaft = new THREE.Group();
-  shaft.add(mesh(cylX(0.24, 1.7), MAT.steel, 2.75, 0, 0));
+  shaft.add(mesh(cylX(0.24, 2.7), MAT.steel, 3.1, 0, 0));
   shaft.add(mesh(cylX(0.3, 0.4), MAT.steelDark, 2.05, 0, 0));
-  const keyway = mesh(new THREE.BoxGeometry(0.7, 0.09, 0.12), MAT.steelDark, 3.05, 0.26, 0);
+  const keyway = mesh(new THREE.BoxGeometry(0.7, 0.09, 0.12), MAT.steelDark, 3.9, 0.26, 0);
   shaft.add(keyway);
-  const chamfer = mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.16, 32), MAT.steel, 3.66, 0, 0);
+  const chamfer = mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.16, 32), MAT.steel, 4.5, 0, 0);
   chamfer.rotation.z = -Math.PI / 2;
   shaft.add(chamfer);
-  shaft.add(mesh(cylX(0.05, 0.04, 16), MAT.graphiteDark, 3.75, 0, 0));
+  shaft.add(mesh(cylX(0.05, 0.04, 16), MAT.graphiteDark, 4.59, 0, 0));
   registerPart("shaft", shaft, [1, 0, 0], 2.5);
 
   /* ---- Kotak terminal ---- */
