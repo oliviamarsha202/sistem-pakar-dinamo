@@ -257,13 +257,14 @@ function init() {
   coolingFan.add(mesh(cylX(0.34, 0.3), MAT.graphiteDark, -2.05, 0, 0));
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
-    const blade = fanBlade(0.95, 0.55, MAT.graphiteDark);
-    blade.position.set(-2.05, Math.sin(a) * 0.22, Math.cos(a) * 0.22);
-    blade.rotation.order = "YXZ";
-    blade.rotation.x = -a;
-    blade.rotation.y = Math.PI / 2;
-    blade.rotateY(0.6);
-    coolingFan.add(blade);
+    const holder = new THREE.Group();
+    holder.position.set(-2.05, 0, 0);
+    holder.rotation.x = a;
+    const blade = fanBlade(0.85, 0.48, MAT.graphiteDark);
+    blade.position.y = 0.2;
+    blade.rotation.y = 0.55;
+    holder.add(blade);
+    coolingFan.add(holder);
   }
   registerPart("coolingFan", coolingFan, [-1, 0, 0], 1.95);
 
@@ -333,13 +334,15 @@ function init() {
   rotor.add(mesh(cylX(0.16, 0.9), MAT.steel, -1.95, 0, 0));
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
-    const blade = fanBlade(0.62, 0.42, MAT.steelDark);
-    blade.position.set(1.42, Math.sin(a) * 0.18, Math.cos(a) * 0.18);
-    blade.rotation.order = "YXZ";
-    blade.rotation.x = -a;
-    blade.rotation.y = Math.PI / 2;
-    blade.rotateY(0.6);
-    rotor.add(blade);
+    const holder = new THREE.Group();
+    holder.position.set(1.42, 0, 0);
+    holder.rotation.x = a;
+    const blade = fanBlade(0.55, 0.34, MAT.steelDark);
+    blade.position.y = 0.16;
+    blade.rotation.y = 0.55;
+    holder.add(blade);
+    rotor.add(holder);
+    const blade2 = blade;
   }
   rotor.visible = false;
   registerPart("rotor", rotor, [1, 0, 0], 3.9);
