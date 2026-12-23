@@ -279,6 +279,11 @@ function init() {
     wire.rotation.y = Math.PI / 2;
     winding.add(wire);
   }
+  for (const mx of [0.92, 1.04]) {
+    const mouthCoil = mesh(new THREE.TorusGeometry(0.88, 0.11, 14, 56), MAT.copper, mx, 0, 0);
+    mouthCoil.rotation.y = Math.PI / 2;
+    winding.add(mouthCoil);
+  }
   winding.visible = false;
   registerPart("winding", winding, [1, 0, 0], 0.35);
 
@@ -296,6 +301,15 @@ function init() {
   }
   rotor.add(mesh(cylX(0.58, 0.1), MAT.steelDark, 1.02, 0, 0));
   rotor.add(mesh(cylX(0.58, 0.1), MAT.steelDark, -1.52, 0, 0));
+  // poros belakang + bilah kipas di rotor, seperti referensi
+  rotor.add(mesh(cylX(0.16, 0.9), MAT.steel, -1.95, 0, 0));
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2;
+    const blade = mesh(new THREE.BoxGeometry(0.07, 0.55, 0.3), MAT.steelDark,
+      1.45, Math.sin(a) * 0.5, Math.cos(a) * 0.5);
+    blade.rotation.x = -a + 0.5;
+    rotor.add(blade);
+  }
   rotor.visible = false;
   registerPart("rotor", rotor, [1, 0, 0], 2.5);
 
