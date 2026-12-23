@@ -241,15 +241,15 @@ function init() {
 
   /* ---- Bearing ---- */
   const bearing = new THREE.Group();
-  const outer = mesh(new THREE.TorusGeometry(0.52, 0.16, 18, 48), MAT.steelDark, 2.12, 0, 0);
+  const outer = mesh(new THREE.TorusGeometry(0.52, 0.12, 18, 48), MAT.steelDark, 2.12, 0, 0);
   outer.rotation.y = Math.PI / 2;
   bearing.add(outer);
-  const inner = mesh(new THREE.TorusGeometry(0.3, 0.1, 16, 40), MAT.steel, 2.12, 0, 0);
+  const inner = mesh(new THREE.TorusGeometry(0.3, 0.08, 16, 40), MAT.steel, 2.12, 0, 0);
   inner.rotation.y = Math.PI / 2;
   bearing.add(inner);
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2;
-    bearing.add(mesh(new THREE.SphereGeometry(0.105, 18, 14), MAT.steel,
+    bearing.add(mesh(new THREE.SphereGeometry(0.125, 18, 14), MAT.steel,
       2.12, Math.sin(a) * 0.42, Math.cos(a) * 0.42));
   }
   // lelehan pelumas V03
@@ -258,7 +258,7 @@ function init() {
     2.14, -0.52, 0.18);
   grease.scale.set(0.7, 1.5, 0.9);
   bearing.add(grease);
-  const seal = mesh(new THREE.TorusGeometry(0.41, 0.07, 12, 44),
+  const seal = mesh(new THREE.TorusGeometry(0.41, 0.04, 12, 44),
     new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.85, metalness: 0.05 }), 2.24, 0, 0);
   seal.rotation.y = Math.PI / 2;
   bearing.add(seal);
