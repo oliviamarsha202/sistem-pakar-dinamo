@@ -482,3 +482,23 @@ body{background:var(--bg)}
   .hero-motor.is-open .part-overlay-copy{transform:none}
 }
 .hero-motor .sim-note{position:static;margin-top:14px;text-align:center}
+
+/* ===== INDUSTRIAL EDITORIAL EXPERIENCE ===== */
+:root{--bg:#F5F4F0;--ink:#171717;--orange:#F15A24;--orange-dark:#d94a18;--line:#E8E7E2;--muted:#777}
+body{background:var(--bg)}
+.page{animation:editorialIn .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes editorialIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.page-head{max-width:none;border-top:3px solid var(--ink);padding-top:28px}
+.page-title{letter-spacing:-.03em;text-transform:uppercase}
+.workflow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:36px 0;padding:0;border-block:1px solid var(--ink)}
+.workflow-steps li{padding:18px 20px;font-weight:700;border-right:1px solid var(--line);color:var(--muted);transition:background .25s,color .25s}
+.workflow-steps li:last-child{border-right:0}
+.workflow-steps span{display:block;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--orange);margin-bottom:6px}
+.workflow-steps li.is-current{background:var(--ink);color:#fff}
+.symptom-panel,.evidence-panel{border-radius:0;border-top:3px solid var(--ink)}
+.btn{border-radius:999px}
+.btn:active{transform:scale(.97)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.is-in{opacity:1;transform:none}
+@media (max-width:760px){.workflow-steps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.page,.reveal{animation:none;transition:none;opacity:1;transform:none}}
