@@ -23,11 +23,11 @@ window.KB = {
     V03: { name: "Kebocoran pelumas pada bearing", source: "deteksi YOLO" }
   },
   faults: {
-    K01: { name: "Belitan stator terbakar atau hubung singkat", recommendation: "Hentikan operasi motor, ukur tahanan belitan dan isolasi, lalu lakukan penggulungan ulang (rewinding) belitan." },
-    K02: { name: "Bearing aus atau rusak", recommendation: "Ganti bearing, periksa poros dan dudukan, isi pelumas sesuai spesifikasi." },
-    K03: { name: "Hilang fasa atau ketidakseimbangan fasa", recommendation: "Periksa suplai, sekering, dan kekencangan terminal sebelum motor dijalankan kembali." },
-    K04: { name: "Isolasi belitan menurun", recommendation: "Ukur tahanan isolasi, keringkan belitan, dan lakukan pelapisan ulang bila diperlukan." },
-    K05: { name: "Korosi pada badan atau komponen", recommendation: "Bersihkan karat, lakukan pengecatan ulang, dan periksa komponen di bawahnya, misalnya dudukan bearing." }
+    K01: { name: "Belitan stator terbakar atau hubung singkat", recommendation: "Matikan motornya dulu, jangan dijalankan. Ukur tahanan belitan dan isolasinya, habis itu belitannya digulung ulang (rewinding)." },
+    K02: { name: "Bearing aus atau rusak", recommendation: "Bearing-nya ganti ya. Sekalian cek poros dan dudukannya, lalu isi pelumas sesuai spesifikasinya." },
+    K03: { name: "Hilang fasa atau ketidakseimbangan fasa", recommendation: "Cek dulu suplai listriknya, sekeringnya, sama baut terminalnya kencang atau nggak. Jangan nyalakan motor sebelum beres." },
+    K04: { name: "Isolasi belitan menurun", recommendation: "Ukur tahanan isolasinya, keringkan belitannya, dan lapisi ulang kalau memang perlu." },
+    K05: { name: "Korosi pada badan atau komponen", recommendation: "Bersihkan karatnya, cat ulang, terus cek komponen di bawahnya juga, misalnya dudukan bearing-nya." }
   },
   rules: [
     { code: "R1", fault: "K01", mandatory: ["G01", "G05"], expertCf: { G01: 0.8, G04: 0.5, G05: 0.5, G07: 0.6, G10: 0.8, V01: 0.9 } },

@@ -56,25 +56,25 @@
   var PARTS = {
     winding: {
       code: "V01 · K01 · ATURAN R1", title: "Kumparan Stator",
-      desc: "Bekas terbakar pada kumparan adalah bukti visual V01. Bila disertai bau gosong (G01) dan badan motor panas berlebih (G05), aturan R1 aktif menuju K01 belitan stator terbakar atau hubung singkat.",
+      desc: "Kalau kumparannya kelihatan bekas terbakar, itu bukti V01. Apalagi kalau ada bau gosong (G01) dan badan motornya panas banget (G05), sistem bakal ngarah ke K01: belitan stator terbakar atau hubung singkat (aturan R1).",
       meta: [["Bukti visual", "V01 bekas terbakar"], ["Gejala terkait", "G01 bau gosong · G05 panas berlebih"], ["Kerusakan", "K01 belitan stator terbakar"]],
       symptoms: { G01: 0.8, G05: 0.6 }
     },
     bearing: {
       code: "V03 · K02 · ATURAN R2", title: "Bearing & Poros",
-      desc: "Kebocoran pelumas pada bearing adalah bukti visual V03. Getaran tidak normal (G02) dan bunyi kasar pada bearing (G03) mengaktifkan aturan R2 menuju K02 bearing aus atau rusak.",
+      desc: "Pelumas yang bocor di bearing itu bukti V03. Kalau motornya juga bergetar nggak normal (G02) dan bearing-nya bunyi kasar (G03), arahnya ke K02: bearing aus atau rusak (aturan R2).",
       meta: [["Bukti visual", "V03 kebocoran pelumas"], ["Gejala terkait", "G02 bergetar · G03 bunyi kasar"], ["Kerusakan", "K02 bearing aus atau rusak"]],
       symptoms: { G02: 0.6, G03: 0.6 }
     },
     corrosion: {
       code: "V02 · K05 · ATURAN R5", title: "Badan Motor",
-      desc: "Korosi pada badan motor adalah bukti visual V02 dan premis wajib aturan R5 menuju K05. Tanpa bukti V02, R5 berstatus belum dapat dievaluasi, bukan berarti tidak korosi.",
+      desc: "Karat di badan motor itu bukti V02, dan ini premis wajibnya aturan R5 ke K05. Kalau belum ada bukti V02, R5 statusnya belum bisa dinilai ya, bukan berarti motornya nggak korosi.",
       meta: [["Bukti visual", "V02 korosi badan motor"], ["Premis wajib", "V02"], ["Kerusakan", "K05 korosi badan/komponen"]],
       symptoms: {}
     },
     terminal: {
       code: "K03 · ATURAN R3", title: "Kotak Terminal",
-      desc: "Terminal dan suplai tiga fasa berkaitan dengan arus antar fasa tidak seimbang (G04) dan motor berdengung tidak berputar (G06), premis wajib aturan R3 menuju K03 hilang fasa atau ketidakseimbangan fasa.",
+      desc: "Di kotak terminal ini urusannya sama suplai tiga fasa. Kalau arusnya nggak seimbang (G04) dan motor cuma berdengung nggak mau muter (G06), arahnya ke K03: hilang fasa (aturan R3).",
       meta: [["Gejala terkait", "G04 arus tidak seimbang · G06 berdengung"], ["Premis wajib", "G04 + G06"], ["Kerusakan", "K03 hilang fasa"]],
       symptoms: { G04: 0.6, G06: 0.6 }
     }
@@ -116,10 +116,10 @@
     if (partKey && PARTS[partKey]) {
       img.src = window.PART_IMAGES[partKey];
       cap.innerHTML = "<strong>" + esc(PARTS[partKey].title) + "</strong> · " + esc(PARTS[partKey].code) +
-        " — visual bagian yang berkaitan dengan gejala terpilih (ilustrasi).";
+        " — ini bagian yang berkaitan sama gejala pilihanmu (ilustrasi).";
     } else {
       img.src = window.MOTOR_IMAGE;
-      cap.textContent = "Pilih gejala, visual bagian yang berkaitan akan tampil di sini.";
+      cap.textContent = "Pilih gejalanya dulu, nanti bagian motor yang berkaitan muncul di sini.";
     }
   }
 
@@ -174,11 +174,11 @@
     var el = $("#premiseText");
     if (ready.length) {
       el.innerHTML = ready.map(function (r) {
-        return '<span class="premise-ok">Premis ' + r.code + " terpenuhi</span> (" +
+        return '<span class="premise-ok">Premis ' + r.code + " lengkap</span> (" +
           r.mandatory.join(" + ") + " → " + r.fault + ")";
-      }).join("<br>") + "<br>Sistem siap menjalankan Forward Chaining + CF.";
+      }).join("<br>") + "<br>Sudah bisa dihitung pakai Forward Chaining + CF nih.";
     } else {
-      el.textContent = "Belum ada aturan yang premis wajibnya lengkap. R5 tanpa bukti V02 berstatus belum dapat dievaluasi, bukan berarti tidak korosi.";
+      el.textContent = "Premis wajibnya belum ada yang lengkap. R5 tanpa bukti V02 itu belum bisa dinilai ya, bukan berarti nggak korosi.";
     }
   }
 
@@ -236,30 +236,30 @@
     var top = result.shown[0];
     if (!top) {
       $("#resultCode").textContent = "BELUM PASTI";
-      $("#resultLede").textContent = "Belum ada kandidat kerusakan dengan CF akhir minimal 50%.";
+      $("#resultLede").textContent = "Sistem belum cukup yakin, belum ada kerusakan yang CF-nya sampai 50%.";
       var missing = result.notEvaluable.map(function (n) {
         return n.rule + " (" + n.fault + ") menunggu " + n.missing.join(", ");
       }).join("; ");
       body.innerHTML =
-        '<div class="empty-state"><h3>Perlu pemeriksaan lanjutan</h3>' +
-        "<p>Premis wajib yang belum lengkap: " + esc(missing || "-") +
-        ". Tambahkan gejala atau bukti visual, atau minta tinjauan montir senior sebelum menentukan tindakan.</p>" +
-        '<a class="btn btn-orange" href="#diagnosis">Kembali ke Diagnosis <span class="btn-arrow">→</span></a></div>';
+        '<div class="empty-state"><h3>Belum ketemu, cek lagi yuk</h3>' +
+        "<p>Premis wajib yang masih kurang: " + esc(missing || "-") +
+        ". Tambah gejala atau bukti fotonya, atau tanya montir senior dulu sebelum mutusin tindakan ya.</p>" +
+        '<a class="btn btn-orange" href="#diagnosis">Balik Pilih Gejala <span class="btn-arrow">→</span></a></div>';
       return;
     }
     var fault = KB.faults[top.fault];
     $("#resultCode").textContent = top.fault;
-    $("#resultLede").textContent = fault.name + " — aturan " + top.rule + " aktif, premis wajib " + top.mandatory.join(" + ") + " terpenuhi.";
+    $("#resultLede").textContent = "Kemungkinan besar: " + fault.name + ". Aturan " + top.rule + " kepakai karena premis wajibnya (" + top.mandatory.join(" + ") + ") lengkap.";
 
     var html = '<div class="result-hero">' +
-      '<div class="cf-card"><p class="micro">CERTAINTY FACTOR — ' + top.fault + " · ATURAN " + top.rule + "</p>" +
+      '<div class="cf-card"><p class="micro">SEBERAPA YAKIN SISTEM — ' + top.fault + " · ATURAN " + top.rule + "</p>" +
       '<p class="cf-value">' + pct(top.cf) + "</p>" +
       "<p>" + esc(fault.recommendation) + "</p>" +
       '<div class="cf-ticks" aria-hidden="true">' + ticks(top.cf) + "</div>" +
-      '<p class="micro">AMBANG TAMPIL 50% · KEPUTUSAN AKHIR MONTIR SENIOR</p></div>' +
+      '<p class="micro">YANG TAMPIL MINIMAL 50% · KEPUTUSAN AKHIR TETAP MONTIR SENIOR</p></div>' +
       '<div class="result-motor"><img src="' + window.PART_IMAGES[FAULT_PART[top.fault]] + '" alt="Gambar dekat bagian motor yang rusak: ' + esc(fault.name) + '">' +
       (input.V01 ? '<div class="detect-box"><span class="detect-label">V01 · TERBAKAR ' + Math.round(input.V01 * 100) + "%</span></div>" : "") +
-      '<p class="sim-note">gambar dekat bagian rusak · ilustrasi</p></div></div>';
+      '<p class="sim-note">gambar dekat bagian yang rusak · ilustrasi ya</p></div></div>';
 
     html += '<div class="candidate-list">';
     result.shown.forEach(function (r) {
@@ -269,9 +269,9 @@
     });
     html += "</div>";
 
-    html += '<div class="explain"><h3>Kenapa sistem menyimpulkan ini?</h3>' +
-      "<p>Aturan <strong>" + top.rule + "</strong> aktif karena seluruh premis wajib (" +
-      top.mandatory.join(" + ") + ") terpenuhi. Kontribusi tiap bukti:</p>";
+    html += '<div class="explain"><h3>Kenapa sistem bilang begitu?</h3>' +
+      "<p>Aturan <strong>" + top.rule + "</strong> kepakai karena premis wajibnya (" +
+      top.mandatory.join(" + ") + ") lengkap semua. Ini sumbangan tiap buktinya:</p>";
     top.contributions.forEach(function (c) {
       html += '<div class="contrib-row"><span class="mono">' + c.code + (c.mandatory ? " ★" : "") + "</span>" +
         "<span>" + esc(KB.evidence[c.code].name) + "<br><small>CF pakar " + fmt(c.expertCf) +
@@ -279,7 +279,7 @@
         '<span class="contrib-bar"><i style="width:' + Math.round(c.value * 100) + '%"></i></span></span>' +
         "<em>" + fmt(c.value) + "</em></div>";
     });
-    html += '<p class="honest-note">★ premis wajib. Nilai CF pakar masih rancangan awal proposal dan menunggu validasi pakar; hasil ini diagnosis awal, bukan keputusan perbaikan akhir.</p></div>';
+    html += '<p class="honest-note">★ itu premis wajibnya. Nilai CF-nya masih rancangan awal proposal dan belum divalidasi pakar, jadi ini diagnosis awal aja ya, bukan keputusan perbaikan akhir.</p></div>';
 
     html += '<div class="result-actions">' +
       '<a class="btn btn-orange" href="#diagnosis">Diagnosis Baru <span class="btn-arrow">→</span></a>' +
@@ -310,11 +310,11 @@
     var items = loadHistory();
     if (state.role !== "admin") items = items.filter(function (i) { return i.role === state.role; });
     $("#historyLede").textContent = state.role === "admin"
-      ? "Seluruh konsultasi yang tersimpan di peramban ini (admin melihat semua)."
-      : "Konsultasi milikmu yang tersimpan di peramban ini.";
+      ? "Semua diagnosis yang kesimpan di browser ini (admin bisa lihat semuanya)."
+      : "Diagnosis punyamu yang kesimpan di browser ini.";
     if (!items.length) {
       $("#historyBody").innerHTML = '<div class="empty-state"><h3>Belum ada riwayat</h3>' +
-        "<p>Jalankan diagnosis pertama, hasilnya akan tersimpan di sini.</p>" +
+        "<p>Coba cek motor pertamamu, hasilnya nanti kesimpan di sini.</p>" +
         '<a class="btn btn-orange" href="#diagnosis">Mulai Diagnosis <span class="btn-arrow">→</span></a></div>';
       return;
     }
@@ -323,7 +323,7 @@
       var title = i.topFault ? KB.faults[i.topFault].name : "Belum ada kandidat ≥ 50%";
       var codes = Object.keys(i.input).join(", ") || "-";
       return '<article class="history-item"><span class="mono">' + (i.topFault || "—") + "</span>" +
-        "<div><h3>" + esc(title) + "</h3><p>" + esc(when) + " · bukti: " + esc(codes) +
+        "<div><h3>" + esc(title) + "</h3><p>" + esc(when) + " · buktinya: " + esc(codes) +
         (i.photoName ? " · foto: " + esc(i.photoName) : "") + "</p></div>" +
         '<span class="history-cf">' + (i.cf ? pct(i.cf) : "—") + "</span>" +
         '<span class="status-pill">' + (i.topRule || "tinjauan senior") + "</span></article>";
@@ -334,7 +334,7 @@
   function renderKB() {
     var codes = Object.keys(KB.evidence);
     var html = '<section class="kb-section"><h3>Gejala &amp; bukti visual</h3>' +
-      "<p>F02 · G01–G10 dipilih montir, V01–V03 berasal dari deteksi YOLO.</p>" +
+      "<p>F02 · G01–G10 dipilih montirnya, V01–V03 datang dari deteksi YOLO.</p>" +
       '<table class="data-table"><thead><tr><th>Kode</th><th>Nama</th><th>Sumber</th></tr></thead><tbody>';
     codes.forEach(function (c) {
       html += '<tr><td class="mono">' + c + "</td><td>" + esc(KB.evidence[c].name) +
@@ -342,8 +342,8 @@
     });
     html += "</tbody></table></section>";
 
-    html += '<section class="kb-section"><h3>Kerusakan &amp; rekomendasi</h3><p>F03 · K01–K05.</p>' +
-      '<table class="data-table"><thead><tr><th>Kode</th><th>Kerusakan</th><th>Rekomendasi tindakan awal</th></tr></thead><tbody>';
+    html += '<section class="kb-section"><h3>Kerusakan &amp; saran tindakannya</h3><p>F03 · K01–K05.</p>' +
+      '<table class="data-table"><thead><tr><th>Kode</th><th>Kerusakan</th><th>Saran tindakan awal</th></tr></thead><tbody>';
     Object.keys(KB.faults).forEach(function (c) {
       html += '<tr><td class="mono">' + c + "</td><td><strong>" + esc(KB.faults[c].name) +
         "</strong></td><td>" + esc(KB.faults[c].recommendation) + "</td></tr>";
@@ -351,7 +351,7 @@
     html += "</tbody></table></section>";
 
     html += '<section class="kb-section"><h3>Matriks premis aturan</h3>' +
-      "<p>F04 · Aturan hanya aktif bila seluruh premis wajib (●) terpenuhi. ○ adalah bukti pendukung, — tidak dipakai aturan itu.</p>" +
+      "<p>F04 · Aturan cuma jalan kalau premis wajibnya (●) lengkap semua. ○ itu bukti pendukung, — artinya nggak dipakai aturan itu.</p>" +
       '<table class="data-table matrix"><thead><tr><th>Aturan</th>' +
       codes.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
     KB.rules.forEach(function (r) {
@@ -365,7 +365,7 @@
       '<span><span class="dot-support">○</span> bukti pendukung</span><span>— tidak dipakai</span></div></section>';
 
     html += '<section class="kb-section"><h3>Nilai CF pakar awal</h3>' +
-      "<p>Rancangan awal proposal, menunggu validasi pakar CV. Bhineka Karya.</p>" +
+      "<p>Masih rancangan awal proposal, nunggu validasi pakar CV. Bhineka Karya.</p>" +
       '<table class="data-table"><thead><tr><th>Aturan</th><th>Kerusakan</th><th>CF pakar per bukti</th></tr></thead><tbody>';
     KB.rules.forEach(function (r) {
       var parts = Object.keys(r.expertCf).map(function (c) {

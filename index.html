@@ -61,15 +61,15 @@
           <p id="partDesc"></p>
           <ul id="partMeta"></ul>
           <div class="result-actions">
-            <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Diagnosis Bagian Ini <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Cek Bagian Ini <span class="btn-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
-      <p class="sim-note">seret untuk memutar 360° · klik bagian dinamo · geser Bongkar untuk membedah · model 3D ilustrasi</p>
+      <p class="sim-note">seret buat muter 360° · klik bagiannya · geser Bongkar buat lihat isinya · ini model 3D ilustrasi ya</p>
     </div>
     <div class="hero-bottom">
       <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Mulai Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
-      <p class="hero-hint">Pilih gejala, tambahkan foto, sistem menjalankan Forward Chaining + Certainty Factor.</p>
+      <p class="hero-hint">Ceritakan gejalanya, tambah foto kalau ada, biar sistem bantu mikir pakai Forward Chaining + Certainty Factor.</p>
     </div>
   </section>
 
@@ -78,23 +78,23 @@
     <div class="page-head">
       <p class="micro">F01 · AKSES SISTEM</p>
       <h2 class="page-title">MASUK</h2>
-      <p class="page-lede">Pilih peran untuk masuk. Montir junior menjalankan diagnosis, admin (montir senior/pakar) mengelola basis pengetahuan dan pengguna.</p>
+      <p class="page-lede">Kamu masuk sebagai siapa? Montir junior buat cek motor, admin (montir senior/pakar) buat ngurus basis pengetahuan dan pengguna.</p>
     </div>
     <div class="login-grid">
       <button class="role-card" type="button" data-role="montir">
         <span class="role-code">01</span>
         <strong>Montir Junior</strong>
-        <span>Diagnosis baru, unggah foto, lihat hasil dan riwayat sendiri.</span>
+        <span>Cek motor, unggah foto, lihat hasil dan riwayatmu sendiri.</span>
         <span class="role-cta">Masuk sebagai montir <i>→</i></span>
       </button>
       <button class="role-card role-card-dark" type="button" data-role="admin">
         <span class="role-code">02</span>
         <strong>Admin · Montir Senior</strong>
-        <span>Kelola gejala, kerusakan, aturan dan CF pakar, pengguna, serta seluruh riwayat.</span>
+        <span>Ngurus gejala, kerusakan, aturan dan CF pakar, pengguna, plus semua riwayat.</span>
         <span class="role-cta">Masuk sebagai admin <i>→</i></span>
       </button>
     </div>
-    <p class="honest-note">Tahap web ini memakai akses peran contoh di peramban. Autentikasi sesungguhnya mengikuti rancangan Laravel + MySQL pada proposal.</p>
+    <p class="honest-note">Buat sekarang masuknya masih contoh peran di browser ini ya. Login benerannya nanti pakai Laravel + MySQL sesuai proposal.</p>
   </section>
 
   <!-- ============ DIAGNOSIS BARU ============ -->
@@ -102,13 +102,13 @@
     <div class="page-head">
       <p class="micro">F05–F06 · DIAGNOSIS BARU</p>
       <h2 class="page-title">GEJALA</h2>
-      <p class="page-lede">Pilih gejala yang benar-benar kamu amati, tentukan tingkat keyakinannya, lalu tambahkan foto motor bila ada.</p>
+      <p class="page-lede">Motornya kenapa? Pilih gejala yang memang kamu lihat atau dengar, seberapa yakin kamu, terus tambah foto kalau ada.</p>
     </div>
 
     <div class="diagnosis-layout">
       <div class="symptom-panel">
         <div class="panel-head">
-          <h3><span class="panel-num">01</span> Gejala yang diamati</h3>
+          <h3><span class="panel-num">01</span> Gejala yang kamu temukan</h3>
           <span class="count-pill" id="selectedCount">0 gejala dipilih</span>
         </div>
         <div id="symptomGroups"></div>
@@ -121,32 +121,32 @@
         </div>
         <figure class="diagnosis-visual">
           <img id="diagnosisVisual" alt="Visual bagian motor yang berkaitan dengan gejala terpilih">
-          <figcaption id="diagnosisVisualCaption">Pilih gejala, visual bagian yang berkaitan akan tampil di sini.</figcaption>
+          <figcaption id="diagnosisVisualCaption">Pilih gejalanya dulu, nanti bagian motor yang berkaitan muncul di sini.</figcaption>
         </figure>
         <label class="upload-zone" id="uploadZone">
           <input type="file" id="photoInput" accept="image/*" hidden>
           <span class="upload-icon" aria-hidden="true">＋</span>
-          <strong>Unggah foto kondisi motor</strong>
-          <span>Deteksi V01 bekas terbakar, V02 korosi, V03 kebocoran pelumas. Bukti dipakai bila <i>confidence</i> ≥ 0,50.</span>
+          <strong>Tambah foto motornya</strong>
+          <span>Nanti YOLO nyari V01 bekas terbakar, V02 korosi, V03 kebocoran pelumas. Buktinya dipakai kalau <i>confidence</i>-nya ≥ 0,50.</span>
         </label>
         <figure class="photo-preview" id="photoPreview" hidden>
           <img id="photoImg" alt="Foto motor yang diunggah">
-          <figcaption>Foto tersimpan untuk konsultasi ini. Model YOLO belum aktif, jadi belum ada kotak deteksi pada foto asli.</figcaption>
+          <figcaption>Fotonya kesimpan buat cek kali ini. YOLO-nya belum aktif, jadi di foto asli belum ada kotak deteksinya ya.</figcaption>
         </figure>
         <div class="example-box">
           <p class="micro">CONTOH BUKTI VISUAL · SIMULASI</p>
           <label class="switch-row">
-            <span><strong>V01 · Bekas terbakar kumparan</strong><small>Contoh <i>confidence</i> 0,85 untuk mencoba alur diagnosis</small></span>
+            <span><strong>V01 · Bekas terbakar kumparan</strong><small>Contoh <i>confidence</i> 0,85, buat nyobain alurnya aja</small></span>
             <input type="checkbox" id="exampleV01">
             <span class="switch" aria-hidden="true"></span>
           </label>
         </div>
         <div class="premise-box" id="premiseBox">
           <p class="micro">PREMIS WAJIB</p>
-          <p id="premiseText">Belum ada aturan yang premis wajibnya lengkap.</p>
+          <p id="premiseText">Premis wajibnya belum ada yang lengkap nih.</p>
         </div>
-        <button class="btn btn-orange btn-block" id="processBtn" type="button">Proses Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></button>
-        <button class="btn btn-ghost btn-block" id="exampleBtn" type="button">Coba contoh K01 dari proposal</button>
+        <button class="btn btn-orange btn-block" id="processBtn" type="button">Lihat Hasilnya <span class="btn-arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-ghost btn-block" id="exampleBtn" type="button">Coba contoh K01 dari proposal aja</button>
       </aside>
     </div>
   </section>
@@ -156,7 +156,7 @@
     <div class="page-head">
       <p class="micro">F07 · HASIL DIAGNOSIS</p>
       <h2 class="page-title" id="resultCode">HASIL</h2>
-      <p class="page-lede" id="resultLede">Hasil Forward Chaining dan Certainty Factor dari gejala serta bukti visual yang kamu masukkan.</p>
+      <p class="page-lede" id="resultLede">Ini hasil mikirnya sistem dari gejala dan bukti yang kamu masukkan tadi.</p>
     </div>
     <div id="resultBody"></div>
   </section>
@@ -166,7 +166,7 @@
     <div class="page-head">
       <p class="micro">F08 · RIWAYAT DIAGNOSIS</p>
       <h2 class="page-title">RIWAYAT</h2>
-      <p class="page-lede" id="historyLede">Konsultasi yang tersimpan di peramban ini.</p>
+      <p class="page-lede" id="historyLede">Diagnosis yang pernah kamu jalankan, kesimpan di browser ini.</p>
     </div>
     <div id="historyBody"></div>
   </section>
@@ -176,9 +176,9 @@
     <div class="page-head">
       <p class="micro">F02–F04 · ADMIN</p>
       <h2 class="page-title page-title-long">BASIS PENGETAHUAN</h2>
-      <p class="page-lede">Gejala, bukti visual, kerusakan, dan aturan R1–R5. Nilai CF pakar masih rancangan awal proposal dan menunggu validasi pakar CV. Bhineka Karya.</p>
+      <p class="page-lede">Isinya gejala, bukti visual, kerusakan, dan aturan R1–R5. Nilai CF-nya masih rancangan awal proposal, belum divalidasi pakar CV. Bhineka Karya.</p>
     </div>
-    <div class="kb-warning"><strong>Belum divalidasi pakar.</strong> Angka CF di halaman ini adalah rancangan awal dari proposal, bukan hasil validasi atau hasil penelitian.</div>
+    <div class="kb-warning"><strong>Belum divalidasi pakar ya.</strong> Angka CF di sini masih rancangan awal proposal, bukan hasil validasi dan bukan hasil penelitian.</div>
     <div id="kbBody"></div>
   </section>
 
@@ -187,7 +187,7 @@
     <div class="page-head">
       <p class="micro">F09 · ADMIN</p>
       <h2 class="page-title">PENGGUNA</h2>
-      <p class="page-lede">Pengguna sistem hanya montir junior dan admin (montir senior/pakar). Keputusan perbaikan akhir tetap pada montir senior.</p>
+      <p class="page-lede">Yang pakai sistem ini montir junior dan admin (montir senior/pakar). Keputusan perbaikannya tetap montir senior yang pegang.</p>
     </div>
     <div class="user-table-wrap">
       <table class="data-table">
@@ -198,7 +198,7 @@
         </tbody>
       </table>
     </div>
-    <p class="honest-note">Daftar pengguna contoh untuk tahap antarmuka. Pengelolaan pengguna sesungguhnya mengikuti rancangan tabel <i>users</i> Laravel + MySQL pada proposal.</p>
+    <p class="honest-note">Ini daftar pengguna contoh buat tampilan dulu. Ngurus pengguna benerannya nanti lewat tabel <i>users</i> Laravel + MySQL sesuai proposal.</p>
   </section>
 </main>
 
