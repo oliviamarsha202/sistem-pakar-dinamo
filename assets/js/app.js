@@ -392,3 +392,7 @@
 els.forEach(function(e){e.classList.add("reveal")});
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}})},{threshold:.08});
 els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add("is-in")})}})();
+
+/* statistik admin dari riwayat nyata browser ini */
+(function(){try{var h=JSON.parse(localStorage.getItem("spd-history")||"[]");
+var el=document.getElementById("statHistory");if(el)el.textContent=String(h.length)}catch(e){}})();

@@ -78,7 +78,13 @@
     </div>
     <div class="hero-bottom">
       <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Mulai Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
-      <p class="hero-hint">Ceritakan gejalanya, tambah foto kalau ada, biar sistem bantu mikir pakai Forward Chaining + Certainty Factor.</p>
+      <p class="hero-hint">Platform diagnosis teknik buat montir junior CV. Bhineka Karya. Ceritakan gejalanya, tambah foto kalau ada, biar sistem bantu mikir pakai Forward Chaining + Certainty Factor.</p>
+    </div>
+    <div class="feature-grid" aria-label="Fitur utama">
+      <article><span>01</span><h3>Diagnosis Gejala</h3><p>10 gejala G01–G10 dengan tingkat keyakinan, diolah Forward Chaining.</p></article>
+      <article><span>02</span><h3>Bukti Visual</h3><p>Foto motor buat bukti V01–V03. YOLOv8 belum aktif, statusnya jujur ditampilkan.</p></article>
+      <article><span>03</span><h3>Certainty Factor</h3><p>Hasil tampil bila CF ≥ 50%, lengkap aturan aktif dan rekomendasi tindakan awal.</p></article>
+      <article><span>04</span><h3>Tinjauan Senior</h3><p>Keputusan perbaikan akhir tetap montir senior, sistem cuma bantu mikir.</p></article>
     </div>
   </section>
 
@@ -192,6 +198,13 @@
       <p class="micro">F02–F04 · ADMIN</p>
       <h2 class="page-title page-title-long">BASIS PENGETAHUAN</h2>
       <p class="page-lede">Isinya gejala, bukti visual, kerusakan, dan aturan R1–R5. Nilai CF-nya masih rancangan awal proposal, belum divalidasi pakar CV. Bhineka Karya.</p>
+    </div>
+    <div class="admin-stats" aria-label="Ringkasan basis pengetahuan">
+      <div><strong>10</strong><span>Gejala G01–G10</span></div>
+      <div><strong>3</strong><span>Bukti visual V01–V03</span></div>
+      <div><strong>5</strong><span>Kerusakan K01–K05</span></div>
+      <div><strong>5</strong><span>Aturan R1–R5</span></div>
+      <div><strong id="statHistory">0</strong><span>Diagnosis di browser ini</span></div>
     </div>
     <div class="kb-warning"><strong>Belum divalidasi pakar ya.</strong> Angka CF di sini masih rancangan awal proposal, bukan hasil validasi dan bukan hasil penelitian.</div>
     <div id="kbBody"></div>
