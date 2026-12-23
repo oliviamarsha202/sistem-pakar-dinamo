@@ -230,6 +230,17 @@ function init() {
   tieRods.visible = false;
   scene.add(tieRods);
 
+  function fanBlade(len, wid, mat) {
+    const shape = new THREE.Shape();
+    shape.moveTo(-wid * 0.32, 0);
+    shape.quadraticCurveTo(-wid * 0.55, len * 0.55, -wid * 0.42, len * 0.92);
+    shape.quadraticCurveTo(0, len * 1.05, wid * 0.42, len * 0.92);
+    shape.quadraticCurveTo(wid * 0.55, len * 0.55, wid * 0.32, 0);
+    shape.quadraticCurveTo(0, -len * 0.06, -wid * 0.32, 0);
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2, curveSegments: 16 });
+    return mesh(geo, mat, 0, 0, 0);
+  }
+
   /* ---- Bearing belakang ---- */
   const rearBearing = new THREE.Group();
   const rbOuter = mesh(new THREE.TorusGeometry(0.42, 0.1, 16, 44), MAT.steelDark, -2.3, 0, 0);
@@ -246,12 +257,12 @@ function init() {
   coolingFan.add(mesh(cylX(0.34, 0.3), MAT.graphiteDark, -2.05, 0, 0));
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
-    const blade = mesh(new THREE.SphereGeometry(0.55, 20, 14),
-      new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.6, metalness: 0.3 }),
-      -2.05, Math.sin(a) * 0.78, Math.cos(a) * 0.78);
-    blade.scale.set(0.14, 1, 0.5);
-    blade.rotation.x = -a + 0.65;
-    blade.rotation.y = 0.45;
+    const blade = fanBlade(0.95, 0.55, MAT.graphiteDark);
+    blade.position.set(-2.05, Math.sin(a) * 0.22, Math.cos(a) * 0.22);
+    blade.rotation.order = "YXZ";
+    blade.rotation.x = -a;
+    blade.rotation.y = Math.PI / 2;
+    blade.rotateY(0.6);
     coolingFan.add(blade);
   }
   registerPart("coolingFan", coolingFan, [-1, 0, 0], 1.95);
@@ -322,11 +333,12 @@ function init() {
   rotor.add(mesh(cylX(0.16, 0.9), MAT.steel, -1.95, 0, 0));
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
-    const blade = mesh(new THREE.SphereGeometry(0.34, 20, 14), MAT.steelDark,
-      1.45, Math.sin(a) * 0.52, Math.cos(a) * 0.52);
-    blade.scale.set(0.16, 1, 0.55);
-    blade.rotation.x = -a + 0.65;
-    blade.rotation.y = 0.45;
+    const blade = fanBlade(0.62, 0.42, MAT.steelDark);
+    blade.position.set(1.42, Math.sin(a) * 0.18, Math.cos(a) * 0.18);
+    blade.rotation.order = "YXZ";
+    blade.rotation.x = -a;
+    blade.rotation.y = Math.PI / 2;
+    blade.rotateY(0.6);
     rotor.add(blade);
   }
   rotor.visible = false;
