@@ -126,6 +126,19 @@ function init() {
     return g;
   };
 
+  function makeLabel(text, color = "#ff6a00") {
+    const c = document.createElement("canvas"); c.width = 640; c.height = 150;
+    const g = c.getContext("2d");
+    g.fillStyle = "rgba(18,19,23,0.92)";
+    g.beginPath(); g.roundRect(6, 22, 628, 104, 52); g.fill();
+    g.fillStyle = color; g.beginPath(); g.arc(66, 74, 30, 0, 7); g.fill();
+    g.fillStyle = "#ffffff"; g.font = "bold 44px Arial"; g.textBaseline = "middle";
+    g.fillText(text, 118, 78);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+    sp.scale.set(2.1, 0.49, 1); sp.renderOrder = 20;
+    return sp;
+  }
   /* ---- Badan motor (stator housing) + sirip pendingin ---- */
   const body = new THREE.Group();
   body.add(mesh(cylX(1.38, 3.1), MAT.graphite, -0.35, 0, 0));
@@ -140,7 +153,7 @@ function init() {
   // bercak korosi V02
   for (let i = 0; i < 14; i++) {
     const a = 0.9 + Math.random() * 1.1;
-    const patch = mesh(new THREE.SphereGeometry(0.035 + Math.random() * 0.055, 10, 8), MAT.rust,
+    const patch = mesh(new THREE.SphereGeometry(0.06 + Math.random() * 0.09, 10, 8), MAT.rust,
       -1.5 + Math.random() * 2.3, Math.sin(a) * 1.62, Math.cos(a) * 1.62);
     patch.scale.set(1.9, 0.28, 1.1);
     body.add(patch);
@@ -163,6 +176,9 @@ function init() {
     new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.35, metalness: 0.7 }));
   plate.scale.set(0.82, 0.82, 1); plate.position.set(-0.35, 0.38, 1.5); plate.rotation.x = -0.26;
   body.add(plate);
+  const labelV02 = makeLabel("V02 · Korosi badan", "#c96a2b");
+  labelV02.position.set(-0.9, 2.05, 0.9);
+  body.add(labelV02);
   registerPart("corrosion", body, [0, 0, 0], 0);
 
   /* ---- Tutup kipas belakang ---- */
@@ -191,8 +207,10 @@ function init() {
   winding.add(core);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    const coil = mesh(new THREE.TorusGeometry(0.34, 0.13, 12, 24),
-      i % 3 === 0 ? MAT.copperBright : MAT.copper,
+    const burnt = i >= 2 && i <= 4;
+    const coil = mesh(new THREE.TorusGeometry(0.36, 0.16, 14, 28),
+      burnt ? new THREE.MeshStandardMaterial({ color: 0x1d130c, roughness: 0.95, metalness: 0.1 })
+            : (i % 3 === 0 ? MAT.copperBright : MAT.copper),
       1.02, Math.sin(a) * 0.78, Math.cos(a) * 0.78);
     coil.rotation.y = Math.PI / 2;
     winding.add(coil);
@@ -201,11 +219,14 @@ function init() {
   }
   for (let i = 0; i < 36; i++) {
     const a = (i / 36) * Math.PI * 2;
-    const wire = mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 20),
+    const wire = mesh(new THREE.TorusGeometry(0.18, 0.05, 8, 20),
       i % 2 ? MAT.copper : MAT.copperBright, 1.14, Math.sin(a) * 0.82, Math.cos(a) * 0.82);
     wire.rotation.y = Math.PI / 2;
     winding.add(wire);
   }
+  const labelV01 = makeLabel("V01 · Kumparan terbakar", "#ff6a00");
+  labelV01.position.set(1.15, 1.75, 0);
+  winding.add(labelV01);
   winding.visible = false;
   registerPart("winding", winding, [1, 0, 0], 0.9);
 
@@ -256,12 +277,15 @@ function init() {
   const grease = mesh(new THREE.SphereGeometry(0.16, 14, 10),
     new THREE.MeshStandardMaterial({ color: 0x241a10, roughness: 0.25, metalness: 0.1 }),
     2.14, -0.52, 0.18);
-  grease.scale.set(0.7, 1.5, 0.9);
+  grease.scale.set(0.9, 2.1, 1.1);
   bearing.add(grease);
   const seal = mesh(new THREE.TorusGeometry(0.41, 0.04, 12, 44),
     new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.85, metalness: 0.05 }), 2.24, 0, 0);
   seal.rotation.y = Math.PI / 2;
   bearing.add(seal);
+  const labelV03 = makeLabel("V03 · Pelumas bocor", "#8a5a1e");
+  labelV03.position.set(2.12, -1.35, 0);
+  bearing.add(labelV03);
   registerPart("bearing", bearing, [1, 0, 0], 2.1);
 
   /* ---- Poros keluaran ---- */
