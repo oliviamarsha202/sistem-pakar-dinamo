@@ -291,7 +291,7 @@ function init() {
     winding.add(wire);
   }
   for (const mx of [0.92, 1.04]) {
-    const mouthCoil = mesh(new THREE.TorusGeometry(0.88, 0.11, 14, 56), MAT.copper, mx, 0, 0);
+    const mouthCoil = mesh(new THREE.TorusGeometry(0.88, 0.15, 14, 56), MAT.copperBright, mx, 0, 0);
     mouthCoil.rotation.y = Math.PI / 2;
     winding.add(mouthCoil);
   }
@@ -302,13 +302,13 @@ function init() {
   const rotor = new THREE.Group();
   rotor.add(mesh(cylX(0.62, 2.6), new THREE.MeshStandardMaterial({ color: 0x2b2e34, roughness: 0.45, metalness: 0.75 }), -0.25, 0, 0));
   for (const rx of [-1.5, 1.0]) {
-    const endRing = mesh(new THREE.TorusGeometry(0.58, 0.09, 12, 44), MAT.copper, rx, 0, 0);
+    const endRing = mesh(new THREE.TorusGeometry(0.58, 0.09, 12, 44), MAT.steelDark, rx, 0, 0);
     endRing.rotation.y = Math.PI / 2;
     rotor.add(endRing);
   }
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
-    rotor.add(mesh(cylX(0.028, 2.6, 8), MAT.copper, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
+    rotor.add(mesh(cylX(0.028, 2.6, 8), MAT.steel, -0.25, Math.sin(a) * 0.6, Math.cos(a) * 0.6));
   }
   rotor.add(mesh(cylX(0.58, 0.1), MAT.steelDark, 1.02, 0, 0));
   rotor.add(mesh(cylX(0.58, 0.1), MAT.steelDark, -1.52, 0, 0));
