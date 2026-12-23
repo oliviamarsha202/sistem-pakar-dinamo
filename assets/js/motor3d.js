@@ -85,7 +85,7 @@ function init() {
     t.anisotropy = 8;
     return t;
   }
-  const paintTex = noiseTexture("#4d5561", ["#39404b", "#626b78", "#2e343e", "#7a828f"]);
+  const paintTex = noiseTexture("#47596c", ["#39404b", "#626b78", "#2e343e", "#7a828f"]);
   paintTex.repeat.set(3, 2);
   const darkTex = noiseTexture("#333a44", ["#232830", "#454e5b", "#1b1f26"]);
   darkTex.repeat.set(3, 2);
@@ -128,12 +128,12 @@ function init() {
 
   /* ---- Badan motor (stator housing) + sirip pendingin ---- */
   const body = new THREE.Group();
-  body.add(mesh(cylX(1.42, 3.1), MAT.graphite, -0.35, 0, 0));
-  for (let i = 0; i < 22; i++) {
-    const a = (i / 22) * Math.PI * 2;
-    if (Math.sin(a) < -0.86) continue;
-    const fin = mesh(new THREE.BoxGeometry(2.85, 0.34, 0.07), MAT.graphiteDark,
-      -0.35, Math.sin(a) * 1.5, Math.cos(a) * 1.5);
+  body.add(mesh(cylX(1.38, 3.1), MAT.graphite, -0.35, 0, 0));
+  for (let i = 0; i < 40; i++) {
+    const a = (i / 40) * Math.PI * 2;
+    if (Math.sin(a) < -0.88) continue;
+    const fin = mesh(new THREE.BoxGeometry(2.85, 0.3, 0.045), MAT.graphite,
+      -0.35, Math.sin(a) * 1.46, Math.cos(a) * 1.46);
     fin.rotation.x = -a;
     body.add(fin);
   }
@@ -161,7 +161,7 @@ function init() {
   const plateTex = new THREE.CanvasTexture(plateC); plateTex.colorSpace = THREE.SRGBColorSpace;
   const plate = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 0.03),
     new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.35, metalness: 0.7 }));
-  plate.position.set(-0.35, 0.55, 1.56); plate.rotation.x = -0.36;
+  plate.scale.set(0.82, 0.82, 1); plate.position.set(-0.35, 0.38, 1.5); plate.rotation.x = -0.26;
   body.add(plate);
   registerPart("corrosion", body, [0, 0, 0], 0);
 
@@ -227,6 +227,16 @@ function init() {
     const a = (i / 6) * Math.PI * 2 + 0.26;
     shield.add(mesh(cylX(0.09, 0.16, 6), MAT.steelDark, 1.8, Math.sin(a) * 1.24, Math.cos(a) * 1.24));
   }
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const rib = mesh(new THREE.BoxGeometry(0.18, 0.62, 0.09), MAT.graphite,
+      1.72, Math.sin(a) * 1.08, Math.cos(a) * 1.08);
+    rib.rotation.x = -a;
+    shield.add(rib);
+  }
+  const shieldRing = mesh(new THREE.TorusGeometry(1.34, 0.05, 12, 64), MAT.graphiteDark, 1.76, 0, 0);
+  shieldRing.rotation.y = Math.PI / 2;
+  shield.add(shieldRing);
   registerPart("shield", shield, [1, 0, 0], 1.15);
 
   /* ---- Bearing ---- */
@@ -260,6 +270,10 @@ function init() {
   shaft.add(mesh(cylX(0.3, 0.4), MAT.steelDark, 2.05, 0, 0));
   const keyway = mesh(new THREE.BoxGeometry(0.7, 0.09, 0.12), MAT.steelDark, 3.05, 0.26, 0);
   shaft.add(keyway);
+  const chamfer = mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.16, 32), MAT.steel, 3.66, 0, 0);
+  chamfer.rotation.z = -Math.PI / 2;
+  shaft.add(chamfer);
+  shaft.add(mesh(cylX(0.05, 0.04, 16), MAT.graphiteDark, 3.75, 0, 0));
   registerPart("shaft", shaft, [1, 0, 0], 2.9);
 
   /* ---- Kotak terminal ---- */
@@ -278,10 +292,10 @@ function init() {
   }
   // kabel keluar + mata angkat (lifting eye)
   const cableCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(1.35, 1.86, 0), new THREE.Vector3(2.0, 1.72, 0.25),
-    new THREE.Vector3(2.45, 1.15, 0.55), new THREE.Vector3(2.6, 0.35, 0.8)
+    new THREE.Vector3(1.35, 1.86, 0), new THREE.Vector3(1.95, 1.78, -0.3),
+    new THREE.Vector3(2.3, 1.25, -0.75), new THREE.Vector3(2.35, 0.4, -1.05)
   ]);
-  terminal.add(mesh(new THREE.TubeGeometry(cableCurve, 32, 0.085, 12),
+  terminal.add(mesh(new THREE.TubeGeometry(cableCurve, 32, 0.07, 12),
     new THREE.MeshStandardMaterial({ color: 0x17181b, roughness: 0.72, metalness: 0.05 })));
   const eye = mesh(new THREE.TorusGeometry(0.21, 0.055, 12, 32), MAT.steelDark, -0.85, 1.78, 0);
   terminal.add(eye);
@@ -293,6 +307,10 @@ function init() {
   for (const dx of [-1.35, 0.75]) {
     feet.add(mesh(new RoundedBoxGeometry(0.85, 0.62, 2.15, 3, 0.06), MAT.graphiteDark, dx, -1.72, 0));
     feet.add(mesh(new THREE.BoxGeometry(1.05, 0.14, 2.45), MAT.graphite, dx, -2.0, 0));
+  }
+  for (const dx of [-1.35, 0.75]) for (const dz of [-0.95, 0.95]) {
+    feet.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 20),
+      new THREE.MeshStandardMaterial({ color: 0x141519, roughness: 0.9 }), dx, -1.98, dz));
   }
   registerPart("feet", feet, [0, -1, 0], 0.55);
 
