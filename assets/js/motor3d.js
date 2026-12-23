@@ -13,7 +13,7 @@ function init() {
     const aspect = (container.clientWidth || 880) / (container.clientHeight || 560);
     if (aspect < 1.15) return 11.8 + explodeValue * 3.2;
     if (aspect < 1.4) return 11.0 + explodeValue * 1.8;
-    return 10.4 + explodeValue * 0.9;
+    return 10.4 + explodeValue * 3.6;
   }
   camera.position.set(6.4, 3.1, 8.2);
   camera.position.sub(new THREE.Vector3(0.2, 0.15, 0))
@@ -153,7 +153,7 @@ function init() {
   // bercak korosi V02
   for (let i = 0; i < 14; i++) {
     const a = 0.9 + Math.random() * 1.1;
-    const patch = mesh(new THREE.SphereGeometry(0.06 + Math.random() * 0.09, 10, 8), MAT.rust,
+    const patch = mesh(new THREE.SphereGeometry(0.03 + Math.random() * 0.04, 10, 8), MAT.rust,
       -1.5 + Math.random() * 2.3, Math.sin(a) * 1.62, Math.cos(a) * 1.62);
     patch.scale.set(1.9, 0.28, 1.1);
     body.add(patch);
@@ -260,10 +260,10 @@ function init() {
       -0.3, Math.sin(a + 0.13) * 0.9, Math.cos(a + 0.13) * 0.9);
     winding.add(slotWire);
   }
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const burnt = i >= 2 && i <= 4;
-    const coil = mesh(new THREE.TorusGeometry(0.36, 0.16, 14, 28),
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 2;
+    const burnt = i >= 3 && i <= 6;
+    const coil = mesh(new THREE.TorusGeometry(0.3, 0.085, 12, 24),
       burnt ? new THREE.MeshStandardMaterial({ color: 0x1d130c, roughness: 0.95, metalness: 0.1 })
             : (i % 3 === 0 ? MAT.copperBright : MAT.copper),
       1.02, Math.sin(a) * 0.78, Math.cos(a) * 0.78);
@@ -425,7 +425,7 @@ function init() {
     const innerVisible = xray || v > 0.12;
     winding.visible = innerVisible;
     rotor.visible = innerVisible;
-    tieRods.visible = v > 0.25;
+    tieRods.visible = false;
     for (const shell of [body, fan, shield]) {
       shell.traverse((o) => {
         if (!o.isMesh) return;
