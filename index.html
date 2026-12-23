@@ -31,12 +31,12 @@
 </header>
 
 <aside class="app-sidebar" aria-label="Technical workspace">
-  <p class="micro">DINAMO<br>TECHNICAL WORKSPACE</p>
+  <p class="micro">DINAMO<br>TECHNICAL WORKSPACE</p><button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="Ciutkan sidebar">⇤</button>
   <a href="#diagnosis" data-nav="diagnosis">Dashboard · Diagnosis</a>
   <a href="#beranda" data-nav="beranda">3D Visualization</a>
   <a href="#riwayat" data-nav="riwayat">History</a>
-  <a href="#basis-pengetahuan" data-nav="basis-pengetahuan">Knowledge Base <span>Admin</span></a>
-  <a href="#pengguna" data-nav="pengguna">User Management <span>Admin</span></a>
+  <a class="admin-only" href="#basis-pengetahuan" data-nav="basis-pengetahuan">Knowledge Base <span>Admin</span></a>
+  <a class="admin-only" href="#pengguna" data-nav="pengguna">User Management <span>Admin</span></a>
   <a href="#masuk" data-nav="masuk">User Profile · Logout</a>
 </aside>
 <main>
@@ -94,6 +94,17 @@
       <article><span>02</span><h3>Bukti Visual</h3><p>Foto motor buat bukti V01–V03. YOLOv8 belum aktif, statusnya jujur ditampilkan.</p></article>
       <article><span>03</span><h3>Certainty Factor</h3><p>Hasil tampil bila CF ≥ 50%, lengkap aturan aktif dan rekomendasi tindakan awal.</p></article>
       <article><span>04</span><h3>Tinjauan Senior</h3><p>Keputusan perbaikan akhir tetap montir senior, sistem cuma bantu mikir.</p></article>
+    </div>
+    <div class="how-grid" aria-label="Cara kerja diagnosis">
+      <p class="micro">HOW DIAGNOSIS WORKS</p>
+      <ol>
+        <li><strong>01 Pilih gejala</strong><span>Gejala yang benar-benar terlihat, plus tingkat keyakinan.</span></li>
+        <li><strong>02 Tambah foto</strong><span>Bukti visual V01–V03 bila ada.</span></li>
+        <li><strong>03 Sistem menganalisis</strong><span>Forward Chaining menjalankan aturan, CF menghitung keyakinan.</span></li>
+        <li><strong>04 Hasil + rekomendasi</strong><span>Kerusakan teratas, aturan aktif, tindakan awal, tinjauan senior.</span></li>
+      </ol>
+      <a class="btn btn-orange" href="#diagnosis" data-nav="diagnosis">Start Diagnosis <span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#beranda" data-nav="beranda">Explore 3D Motor</a>
     </div>
   </section>
 

@@ -42,6 +42,7 @@
   function applyRole() {
     $("#rolePill").textContent = state.role === "admin" ? "Admin · Montir Senior" : "Montir Junior";
     $("#loginBtn").textContent = "Ganti Peran";
+    document.querySelectorAll(".admin-only").forEach(function(a){a.style.display = state.role === "admin" ? "" : "none"});
   }
   $$(".role-card").forEach(function (card) {
     card.addEventListener("click", function () {
@@ -397,3 +398,6 @@ els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList
 /* statistik admin dari riwayat nyata browser ini */
 (function(){try{var h=JSON.parse(localStorage.getItem("spd-history")||"[]");
 var el=document.getElementById("statHistory");if(el)el.textContent=String(h.length)}catch(e){}})();
+
+(function(){var b=document.getElementById("sidebarToggle");
+if(b)b.addEventListener("click",function(){document.body.classList.toggle("sidebar-collapsed")})})();
