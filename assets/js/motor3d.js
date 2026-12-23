@@ -85,9 +85,9 @@ function init() {
     t.anisotropy = 8;
     return t;
   }
-  const paintTex = noiseTexture("#47596c", ["#39404b", "#626b78", "#2e343e", "#7a828f"]);
+  const paintTex = noiseTexture("#7d858e", ["#39404b", "#626b78", "#2e343e", "#7a828f"]);
   paintTex.repeat.set(3, 2);
-  const darkTex = noiseTexture("#333a44", ["#232830", "#454e5b", "#1b1f26"]);
+  const darkTex = noiseTexture("#5d656f", ["#232830", "#454e5b", "#1b1f26"]);
   darkTex.repeat.set(3, 2);
   const MAT = {
     graphite: new THREE.MeshPhysicalMaterial({ map: paintTex, roughness: 0.42, metalness: 0.55, clearcoat: 0.55, clearcoatRoughness: 0.35, envMapIntensity: 1.15 }),
@@ -225,6 +225,17 @@ function init() {
   }
   tieRods.visible = false;
   scene.add(tieRods);
+
+  /* ---- Bearing belakang ---- */
+  const rearBearing = new THREE.Group();
+  const rbOuter = mesh(new THREE.TorusGeometry(0.42, 0.1, 16, 44), MAT.steelDark, -2.3, 0, 0);
+  rbOuter.rotation.y = Math.PI / 2; rearBearing.add(rbOuter);
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2;
+    rearBearing.add(mesh(new THREE.SphereGeometry(0.1, 16, 12), MAT.steel,
+      -2.3, Math.sin(a) * 0.34, Math.cos(a) * 0.34));
+  }
+  registerPart("rearBearing", rearBearing, [-1, 0, 0], 1.55);
 
   /* ---- Kipas pendingin (cooling fan) ---- */
   const coolingFan = new THREE.Group();
@@ -380,6 +391,15 @@ function init() {
   terminal.add(mesh(new THREE.BoxGeometry(0.9, 0.4, 0.9), MAT.graphiteDark, 0.15, 1.38, 0));
   const gland = mesh(cylX(0.17, 0.42, 20), MAT.graphiteDark, 1.18, 1.86, 0);
   terminal.add(gland);
+  for (const gz of [-0.3, 0.3]) {
+    const g2 = mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.34, 6), MAT.steelDark, 0.15, 1.86, 0.78);
+    g2.rotation.x = Math.PI / 2; g2.position.x = 0.15 + gz;
+    terminal.add(g2);
+    const hole = mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.36, 16),
+      new THREE.MeshStandardMaterial({ color: 0x141519, roughness: 0.9 }), 0.15 + gz, 1.86, 0.79);
+    hole.rotation.x = Math.PI / 2;
+    terminal.add(hole);
+  }
   for (const dx of [-0.72, 0.72]) for (const dz of [-0.52, 0.52]) {
     terminal.add(mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 6), MAT.steelDark, 0.15 + dx, 2.4, dz));
   }
@@ -520,6 +540,28 @@ function init() {
   };
   document.querySelectorAll("[data-part-chip]").forEach((b) =>
     b.addEventListener("click", () => selectPart(b.getAttribute("data-part-chip"))));
+  document.querySelectorAll("[data-motor-mode]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const mode = b.getAttribute("data-motor-mode");
+      if (mode === "normal") { xray = false; explodeTarget = 0; range.value = "0"; }
+      if (mode === "bongkar") { xray = false; explodeTarget = 1; range.value = "100"; flyTo([0.2, 0.15, 0], fitDistance(1)); }
+      if (mode === "detail") { xray = true; explodeTarget = Math.max(explodeTarget, 0.55); range.value = String(Math.round(explodeTarget * 100)); }
+      xrayBtn.setAttribute("aria-pressed", String(xray));
+      xrayBtn.classList.toggle("is-on", xray);
+      applyExplode(explode);
+    }));
+  const resetBtn = document.getElementById("motorReset");
+  if (resetBtn) resetBtn.addEventListener("click", () => { xray = false; window.resetMotor3d(); applyExplode(explode); });
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (e.buttons) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    ray.setFromCamera(pointer, camera);
+    const hits = ray.intersectObjects(motor.children, true);
+    renderer.domElement.style.cursor = hits.length ? "pointer" : "grab";
+    if (hits.length && !selectedKey) highlight(hits[0].object.userData.partKey || null);
+  });
 
   const ray = new THREE.Raycaster();
   const pointer = new THREE.Vector2();

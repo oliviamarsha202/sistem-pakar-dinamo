@@ -57,25 +57,25 @@
     winding: {
       code: "V01 · K01 · ATURAN R1", title: "Kumparan Stator",
       desc: "Kalau kumparannya kelihatan bekas terbakar, itu bukti V01. Apalagi kalau ada bau gosong (G01) dan badan motornya panas banget (G05), sistem bakal ngarah ke K01: belitan stator terbakar atau hubung singkat (aturan R1).",
-      meta: [["Bukti visual", "V01 bekas terbakar"], ["Gejala terkait", "G01 bau gosong · G05 panas berlebih"], ["Kerusakan", "K01 belitan stator terbakar"]],
+      meta: [["Fungsi", "Membuat medan magnet putar"], ["Material", "Kawat tembaga berisolasi"], ["Bukti visual", "V01 bekas terbakar"], ["Gejala terkait", "G01 bau gosong · G05 panas berlebih"], ["Kerusakan", "K01 belitan stator terbakar"]],
       symptoms: { G01: 0.8, G05: 0.6 }
     },
     bearing: {
       code: "V03 · K02 · ATURAN R2", title: "Bearing & Poros",
       desc: "Pelumas yang bocor di bearing itu bukti V03. Kalau motornya juga bergetar nggak normal (G02) dan bearing-nya bunyi kasar (G03), arahnya ke K02: bearing aus atau rusak (aturan R2).",
-      meta: [["Bukti visual", "V03 kebocoran pelumas"], ["Gejala terkait", "G02 bergetar · G03 bunyi kasar"], ["Kerusakan", "K02 bearing aus atau rusak"]],
+      meta: [["Fungsi", "Menopang poros agar berputar halus"], ["Material", "Baja krom + seal karet"], ["Bukti visual", "V03 kebocoran pelumas"], ["Gejala terkait", "G02 bergetar · G03 bunyi kasar"], ["Kerusakan", "K02 bearing aus atau rusak"]],
       symptoms: { G02: 0.6, G03: 0.6 }
     },
     corrosion: {
       code: "V02 · K05 · ATURAN R5", title: "Badan Motor",
       desc: "Karat di badan motor itu bukti V02, dan ini premis wajibnya aturan R5 ke K05. Kalau belum ada bukti V02, R5 statusnya belum bisa dinilai ya, bukan berarti motornya nggak korosi.",
-      meta: [["Bukti visual", "V02 korosi badan motor"], ["Premis wajib", "V02"], ["Kerusakan", "K05 korosi badan/komponen"]],
+      meta: [["Fungsi", "Rangka + melepas panas lewat sirip"], ["Material", "Besi cor / aluminium"], ["Bukti visual", "V02 korosi badan motor"], ["Premis wajib", "V02"], ["Kerusakan", "K05 korosi badan/komponen"]],
       symptoms: {}
     },
     terminal: {
       code: "K03 · ATURAN R3", title: "Kotak Terminal",
       desc: "Di kotak terminal ini urusannya sama suplai tiga fasa. Kalau arusnya nggak seimbang (G04) dan motor cuma berdengung nggak mau muter (G06), arahnya ke K03: hilang fasa (aturan R3).",
-      meta: [["Gejala terkait", "G04 arus tidak seimbang · G06 berdengung"], ["Premis wajib", "G04 + G06"], ["Kerusakan", "K03 hilang fasa"]],
+      meta: [["Fungsi", "Sambungan suplai 3 fasa ke kumparan"], ["Material", "Metal + terminal tembaga"], ["Gejala terkait", "G04 arus tidak seimbang · G06 berdengung"], ["Premis wajib", "G04 + G06"], ["Kerusakan", "K03 hilang fasa"]],
       symptoms: { G04: 0.6, G06: 0.6 }
     }
   };
