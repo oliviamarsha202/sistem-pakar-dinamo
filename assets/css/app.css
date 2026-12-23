@@ -559,3 +559,15 @@ body.sidebar-collapsed.in-app main,body.sidebar-collapsed.in-app .topbar{margin-
 
 .kb-search{display:block;margin:0 0 20px;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em}
 .kb-search input{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid var(--ink);background:#fff;font:inherit}
+
+/* ===== AUTOMOTIVE EDITORIAL × SWISS GRID ===== */
+:root{--bg:#F5F5F3;--ink:#111111;--line:#d8d8d2;--warning:#D99A35;--critical:#B4232A}
+body{font-size:16px}
+.mono,.admin-stats strong,.spec-strip em,.count-pill{font-variant-numeric:tabular-nums}
+.diagnosis-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border:1px solid var(--ink)}
+.symptom-panel{grid-column:1/8;border-right:1px solid var(--ink);border-radius:0;box-shadow:none}
+.evidence-panel{grid-column:8/13;border-radius:0;box-shadow:none}
+.symptom-panel:hover,.evidence-panel:hover{transform:none;box-shadow:none}
+.upload-zone,.photo-preview,.diagnosis-visual{border:1px solid var(--ink);border-radius:0}
+.result-hero{border:1px solid var(--ink);padding:40px}
+@media (max-width:900px){.symptom-panel,.evidence-panel{grid-column:1/13;border-right:0}}
