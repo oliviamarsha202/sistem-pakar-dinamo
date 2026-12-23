@@ -533,3 +533,14 @@ a,button{transition:color .18s ease,background .18s ease,transform .18s ease}
 .admin-stats strong{display:block;font-size:42px;line-height:1;color:var(--orange)}
 .admin-stats span{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;color:#b9bec5}
 @media (max-width:900px){.feature-grid,.admin-stats{grid-template-columns:1fr 1fr}}
+
+/* ===== HYBRID: publik editorial + aplikasi sidebar ===== */
+.app-sidebar{display:none}
+body.in-app .app-sidebar{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:248px;
+  background:#17191C;color:#fff;padding:28px 22px;z-index:20}
+.app-sidebar .micro{color:#F15A24;margin-bottom:22px}
+.app-sidebar a{padding:13px 14px;border-left:3px solid transparent;color:#d7dade;font-weight:600}
+.app-sidebar a:hover{border-left-color:#F15A24;background:#22262b;color:#fff}
+.app-sidebar a span{font-family:"JetBrains Mono",monospace;font-size:11px;color:#F15A24;margin-left:6px}
+body.in-app main,body.in-app .topbar{margin-left:248px}
+@media (max-width:900px){body.in-app .app-sidebar{display:none}body.in-app main,body.in-app .topbar{margin-left:auto}}

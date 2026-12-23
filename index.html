@@ -16,20 +16,29 @@
 <header class="topbar">
   <a class="brand" href="#beranda" data-nav="beranda">
     <span class="brand-mark" aria-hidden="true"></span>
-    <span>Sistem Pakar Dinamo</span>
+    <span>DINAMO</span>
   </a>
   <nav class="main-nav" aria-label="Navigasi utama">
+    <a href="#beranda" data-nav="beranda">Home</a>
+    <a href="#beranda" data-nav="beranda">3D Motor</a>
+    <a href="#tentang" data-nav="tentang">About</a>
     <a href="#diagnosis" data-nav="diagnosis">Diagnosis</a>
-    <a href="#riwayat" data-nav="riwayat">Riwayat</a>
-    <a href="#basis-pengetahuan" data-nav="basis-pengetahuan">Basis Pengetahuan</a>
-    <a href="#pengguna" data-nav="pengguna">Pengguna</a>
   </nav>
   <div class="topbar-actions">
     <span class="role-pill" id="rolePill">Montir Junior</span>
-    <a class="btn btn-dark btn-small" href="#masuk" data-nav="masuk" id="loginBtn">Masuk</a>
+    <a class="btn btn-dark btn-small" href="#masuk" data-nav="masuk" id="loginBtn">Login</a>
   </div>
 </header>
 
+<aside class="app-sidebar" aria-label="Technical workspace">
+  <p class="micro">DINAMO<br>TECHNICAL WORKSPACE</p>
+  <a href="#diagnosis" data-nav="diagnosis">Dashboard · Diagnosis</a>
+  <a href="#beranda" data-nav="beranda">3D Visualization</a>
+  <a href="#riwayat" data-nav="riwayat">History</a>
+  <a href="#basis-pengetahuan" data-nav="basis-pengetahuan">Knowledge Base <span>Admin</span></a>
+  <a href="#pengguna" data-nav="pengguna">User Management <span>Admin</span></a>
+  <a href="#masuk" data-nav="masuk">User Profile · Logout</a>
+</aside>
 <main>
   <!-- ============ BERANDA ============ -->
   <section class="page page-hero is-active" id="page-beranda">
@@ -85,6 +94,21 @@
       <article><span>02</span><h3>Bukti Visual</h3><p>Foto motor buat bukti V01–V03. YOLOv8 belum aktif, statusnya jujur ditampilkan.</p></article>
       <article><span>03</span><h3>Certainty Factor</h3><p>Hasil tampil bila CF ≥ 50%, lengkap aturan aktif dan rekomendasi tindakan awal.</p></article>
       <article><span>04</span><h3>Tinjauan Senior</h3><p>Keputusan perbaikan akhir tetap montir senior, sistem cuma bantu mikir.</p></article>
+    </div>
+  </section>
+
+  <!-- ============ TENTANG ============ -->
+  <section class="page" id="page-tentang">
+    <div class="page-head">
+      <p class="micro">AREA 01 · PUBLIC WEBSITE</p>
+      <h2 class="page-title page-title-long">TENTANG DINAMO</h2>
+      <p class="page-lede">DINAMO adalah sistem pakar diagnosis kerusakan motor listrik industri 3 fasa buat CV. Bhineka Karya, bantu montir junior menentukan tindakan awal sebelum ditinjau montir senior.</p>
+    </div>
+    <div class="feature-grid">
+      <article><span>01</span><h3>Forward Chaining</h3><p>Aturan R1–R5 aktif hanya bila seluruh premis wajibnya terpenuhi.</p></article>
+      <article><span>02</span><h3>Certainty Factor</h3><p>CF menggabungkan keyakinan gejala dan bukti visual, hasil tampil bila ≥ 50%.</p></article>
+      <article><span>03</span><h3>YOLOv8</h3><p>Bukti visual V01–V03 dari foto. Modelnya belum aktif, training menyusul jadwal proposal.</p></article>
+      <article><span>04</span><h3>Teknologi</h3><p>Rencana akhir Laravel + MySQL + layanan YOLO Python via REST API.</p></article>
     </div>
   </section>
 

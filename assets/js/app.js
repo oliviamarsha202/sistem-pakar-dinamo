@@ -22,7 +22,7 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   /* ---------- navigasi ---------- */
-  var PAGES = ["beranda", "masuk", "diagnosis", "hasil", "riwayat", "basis-pengetahuan", "pengguna"];
+  var PAGES = ["beranda", "tentang", "masuk", "diagnosis", "hasil", "riwayat", "basis-pengetahuan", "pengguna"];
   function showPage(name) {
     if (PAGES.indexOf(name) === -1) name = "beranda";
     PAGES.forEach(function (p) {
@@ -31,6 +31,7 @@
     $$(".main-nav a").forEach(function (a) {
       a.classList.toggle("is-active", a.getAttribute("data-nav") === name);
     });
+    document.body.classList.toggle("in-app", ["diagnosis","hasil","riwayat","basis-pengetahuan","pengguna"].indexOf(name) !== -1);
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (name === "riwayat") renderHistory();
   }
