@@ -241,8 +241,25 @@ function init() {
 
   /* ---- Kumparan stator tembaga (terlihat saat dibongkar / X-Ray) ---- */
   const winding = new THREE.Group();
-  const core = mesh(cylX(1.08, 2.5), MAT.lamination, -0.3, 0, 0);
+  // inti stator BOLONG: tabung terbuka, rotor keluar dari tengahnya
+  const coreGeo = new THREE.CylinderGeometry(1.08, 1.08, 2.5, 48, 1, true);
+  coreGeo.rotateZ(Math.PI / 2);
+  const core = mesh(coreGeo, new THREE.MeshStandardMaterial({
+    color: 0x565d68, roughness: 0.5, metalness: 0.8, side: THREE.DoubleSide }), -0.3, 0, 0);
   winding.add(core);
+  // gigi slot + kawat tembaga di dinding dalam tabung
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const tooth = mesh(new THREE.BoxGeometry(2.5, 0.22, 0.09), MAT.lamination,
+      -0.3, Math.sin(a) * 0.98, Math.cos(a) * 0.98);
+    tooth.rotation.x = -a;
+    winding.add(tooth);
+    const slotWire = mesh(cylX(0.055, 2.56, 10),
+      i % 4 === 0 ? new THREE.MeshStandardMaterial({ color: 0x1d130c, roughness: 0.95 })
+                  : MAT.copper,
+      -0.3, Math.sin(a + 0.13) * 0.9, Math.cos(a + 0.13) * 0.9);
+    winding.add(slotWire);
+  }
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
     const burnt = i >= 2 && i <= 4;
